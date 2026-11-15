@@ -17,7 +17,7 @@ class Circuit:
         surface ou le drift est faisable ou pas
     """
 
-    def __init__(self,  grid: list[list[RoadTile]], drift):
+    def __init__(self,  grid: list[list[RoadTile]]):
         """Initialise le circuit avec une grille de tuiles donnée
 
         Paramètres
@@ -28,7 +28,6 @@ class Circuit:
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
-        self.drift = drift
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         """Récupère la tuile située à une colonne et une ligne données, ou None si hors limites
