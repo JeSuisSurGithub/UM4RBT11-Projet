@@ -71,6 +71,9 @@ class Car:
         self.x += self.speed*math.sin(-math.pi*self.angle/180)
         self.y += self.speed*math.cos(-math.pi*self.angle/180)
 
+    def drift(self) -> None:
+        None
+    
     def build_sprite(self) -> pygame.Surface:
         """Crée et renvoie la surface graphique représentant la voiture
 
