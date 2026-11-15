@@ -1,7 +1,7 @@
 import pygame
 import sys
 from constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, FPS,
+    WINDOW_WIDTH, WINDOW_HEIGHT, FPS, SPEED_MAX,
     GameState
     )
 from model.game_model import GameModel
@@ -111,7 +111,9 @@ class GameController:
         p1_input = self.input_handler.get_inputs()
         car = self.model.car
         self.apply_input(car, p1_input)
+        #circuit = self.model.circuit
         self.model.update()
+            
 
     def apply_input(self, car, player_input) -> None:
         """Applique les commandes du joueur (accélération, freinage) à l'objet voiture.

@@ -26,15 +26,19 @@ class GameModel:
     
 
     def load_circuit(self, choice) -> None:
-        """Charge ou initialise le circuit (1 ou 2) du jeu sous forme d'une grille et fait apparaître la voiture"""
+        """Charge ou initialise le circuit (1 ou 2) du jeu
+         sous forme d'une grille et fait apparaître la voiture""" 
         grid = [[RoadTile(col=col_idx, row=row_idx)
                 for row_idx in range(GRID_COLS)] for col_idx in range(GRID_ROWS)]
+
         if choice == pygame.K_1:
             RoadTile.color = C1_COLOR
+            drift = True 
         elif choice == pygame.K_2:
             RoadTile.color = C2_COLOR
+            drift = False
 
-        self.circuit = Circuit(grid=grid)
+        self.circuit = Circuit(grid=grid, drift=drift)
         self.spawn_car()
         
 
