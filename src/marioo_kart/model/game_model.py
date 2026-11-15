@@ -1,5 +1,5 @@
 import pygame
-from constants import GameState, GRID_ROWS, GRID_COLS, C1_COLOR, C2_COLOR, SPEED_MAX
+from constants import GameState, GRID_ROWS, GRID_COLS, C1_COLOR, C2_COLOR
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -26,19 +26,15 @@ class GameModel:
     
 
     def load_circuit(self, choice) -> None:
-        """Charge ou initialise le circuit (1 ou 2) du jeu
-         sous forme d'une grille et fait apparaître la voiture""" 
+        """Charge ou initialise le circuit (1 ou 2) du jeu sous forme d'une grille et fait apparaître la voiture"""
         grid = [[RoadTile(col=col_idx, row=row_idx)
                 for row_idx in range(GRID_COLS)] for col_idx in range(GRID_ROWS)]
-
         if choice == pygame.K_1:
             RoadTile.color = C1_COLOR
-            drift = True 
         elif choice == pygame.K_2:
             RoadTile.color = C2_COLOR
-            drift = False
 
-        self.circuit = Circuit(grid=grid, drift=drift)
+        self.circuit = Circuit(grid=grid)
         self.spawn_car()
         
 
@@ -50,10 +46,7 @@ class GameModel:
         """Met à jour l'état du modèle de jeu à chaque cycle si la course est en cours"""
         if self.state != GameState.RACING or self.circuit is None:
             return
-        if not self.circuit.drift:
-            self.car.update_position()
-        elif self.car.speed >= SPEED_MAX:
-            self.car.drift()
+        self.car.update_position()
 
     def nokey(self) ->None:
         """Traite le cas ou aucune touche est appuyée durant la course (Racing = True)"""
