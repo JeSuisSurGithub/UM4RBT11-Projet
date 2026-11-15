@@ -84,7 +84,7 @@ class Car:
             self.y = bounds.h
         elif (bounds.top + bounds.h) > WINDOW_HEIGHT:
             self.y = WINDOW_HEIGHT - bounds.h
-        print(self.angular_speed, self.x, self.y)
+        #print(self.angular_speed, self.x, self.y)
 
     def build_sprite(self) -> pygame.Surface:
         """Crée et renvoie la surface graphique représentant la voiture
