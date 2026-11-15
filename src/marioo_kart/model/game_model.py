@@ -1,5 +1,5 @@
 import pygame
-from constants import GameState, GRID_ROWS, GRID_COLS, C1_COLOR, C2_COLOR
+from constants import GameState, GRID_ROWS, GRID_COLS, C1_COLOR, C2_COLOR, SPEED_MAX
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -50,7 +50,10 @@ class GameModel:
         """Met à jour l'état du modèle de jeu à chaque cycle si la course est en cours"""
         if self.state != GameState.RACING or self.circuit is None:
             return
-        self.car.update_position()
+        if not self.circuit.drift:
+            self.car.update_position()
+        elif self.car.speed >= SPEED_MAX:
+            self.car.drift()
 
     def nokey(self) ->None:
         """Traite le cas ou aucune touche est appuyée durant la course (Racing = True)"""
