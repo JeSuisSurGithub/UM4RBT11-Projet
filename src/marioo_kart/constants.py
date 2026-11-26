@@ -40,8 +40,9 @@ COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
 
 class TileType:
-    ROUTE = "ROUTE"
-    GLACE = "GLACE"
+    ROAD = "ROUTE"
+    GLASS = "GLACE"
+    EARTH = "TERRE"
 
 class Terrain:
     def __init__(self, color, traction, lat_grip, drift_threshold):
@@ -50,19 +51,3 @@ class Terrain:
         self.lat_grip = lat_grip
         self.drift_threshold = drift_threshold
 
-TERRAINS = {
-    "ROUTE":
-        Terrain(
-            color = (127, 127, 127),
-            traction = 2,
-            lat_grip = 0.3,
-            drift_threshold = 2.2,
-        ),
-    "GLACE":
-        Terrain(
-            color = (0, 0, 255),
-            traction = 0.5,
-            lat_grip = 0.03,
-            drift_threshold = 0.22,
-        )
-}
