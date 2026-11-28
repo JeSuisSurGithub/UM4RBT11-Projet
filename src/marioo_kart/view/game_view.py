@@ -1,6 +1,6 @@
 import pygame
 from constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX,
+    WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, CIRCUITS,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
     GameState
 )
@@ -105,9 +105,7 @@ class GameView:
         title_surf = self.font.render("Choose a circuit", True, COLOR_ACCENT)
         self.screen.blit(title_surf, title_surf.get_rect(center=(cx,100)))
 
-        options = [("CIRCUIT 1", GameState.RACING),
-                   ("CIRCUIT 2", GameState.RACING),
-                   ("CIRCUIT 3", GameState.RACING)]
+        options = [(CIRCUITS[i][0], GameState.RACING) for i in range(len(CIRCUITS))]
         self._draw_drop_list(model, options, model.selected_circuit)
 
     def _draw_racing(self, model: GameModel) -> None:

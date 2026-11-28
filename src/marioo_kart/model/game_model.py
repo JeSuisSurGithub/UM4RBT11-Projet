@@ -4,7 +4,7 @@ from constants import (GameState,
     TILETYPES, CIRCUITS, TERRAIN_CHARS, PLAYER_COLORS, EnumTileAttr)
 from model.car import Car
 from model.circuit import Circuit
-from model.tile import BaseTile, TileAttr, ATTR_BUILDERS
+from model.tile import BaseTile, TileAttr, TILEATTRS
 
 
 class GameModel:
@@ -100,7 +100,7 @@ class GameModel:
             grid_row: list[BaseTile] = []
             for col, char in enumerate(line):
                 tile_type = TERRAIN_CHARS.get(char, EnumTileType.ROUTE)
-                attr = ATTR_BUILDERS[char]() if char in ATTR_BUILDERS else None
+                attr = TILEATTRS[char]() if char in TILEATTRS else None
 
                 if char in ("1", "2"):
                     starts[char] = (col, row)

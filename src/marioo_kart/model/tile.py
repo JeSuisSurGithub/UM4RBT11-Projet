@@ -52,7 +52,7 @@ class TileAttr:
             glyph = font.render(self.label, True, (255, 255, 255))
             surface.blit(glyph, glyph.get_rect(center=(tile_size // 2, tile_size // 2)))
 
-ATTR_BUILDERS = {
+TILEATTRS = {
     "L": lambda: TileAttr(kind=EnumTileAttr.ARRIVEE, label="L"),
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BONUS, label="B"),
