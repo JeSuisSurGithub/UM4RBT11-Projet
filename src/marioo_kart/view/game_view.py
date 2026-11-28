@@ -108,7 +108,6 @@ class GameView:
         options = [("CIRCUIT 1", GameState.RACING),
                    ("CIRCUIT 2", GameState.RACING),
                    ("CIRCUIT 3", GameState.RACING)]
-        print(model.selected_circuit)
         self._draw_drop_list(model, options, model.selected_circuit)
 
     def _draw_racing(self, model: GameModel) -> None:
