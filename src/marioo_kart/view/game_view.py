@@ -51,7 +51,7 @@ class GameView:
             self._draw_pause(model)
         pygame.display.flip()
 
-    def _draw_drop_list(self, model: GameModel, options: list):
+    def _draw_drop_list(self, model: GameModel, options: list, highlight: int = -1):
         """Dessine une liste verticale de boutons d'options centrés à l'écran
 
         Paramètres
@@ -68,7 +68,7 @@ class GameView:
             pygame.draw.rect(self.screen, COLOR_PANEL_BORDER,
                              rect, 2, border_radius=8)
             text_surf = self.font.render(
-                label, True, COLOR_ACCENT if i == 0 else COLOR_TEXT)
+                label, True, COLOR_ACCENT if i == highlight else COLOR_TEXT)
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
     def _draw_menu(self, model: GameModel) -> None:
@@ -85,25 +85,25 @@ class GameView:
         self.screen.blit(title_surf, title_surf.get_rect(center=(WINDOW_CX, 160)))
 
         options = [("JOUER (Enter)", GameState.CIRCUIT),
-                   ("QUITTER (Escape)", None)]
+                   ("QUITTER (échap)", None)]
         self._draw_drop_list(model, options)
 
     def _draw_circuit(self, model: GameModel) -> None: 
+        ''' Draws the circuit selection menu.
+        Parameters:
+            model (GameModel): The game model containing the current state and circuit information.
+        Returns:
+            None
+        '''
         cx = WINDOW_WIDTH // 2
-
-        """Dessine un menu pour choisir le circuit
-
-        Parametres : 
-        ------------
-        model: GameModel 
-        model du jeu 
-        """
         title_surf = self.font.render("Choose a circuit", True, COLOR_ACCENT)
         self.screen.blit(title_surf, title_surf.get_rect(center=(cx,100)))
 
-        options = [("CIRCUIT 1 (Press 1)", GameState.RACING),
-                   ("CIRCUIT 2 (Press 2)", GameState.RACING)]
-        self._draw_drop_list(model, options)
+        options = [("CIRCUIT 1", GameState.RACING),
+                   ("CIRCUIT 2", GameState.RACING),
+                   ("CIRCUIT 3", GameState.RACING)]
+        print(model.selected_circuit)
+        self._draw_drop_list(model, options, model.selected_circuit)
 
     def _draw_racing(self, model: GameModel) -> None:
         """Dessine la scène de course, incluant le circuit et la voiture
@@ -122,8 +122,10 @@ class GameView:
 
         if model.circuit is None:
             return
-        surf, rect = model.car.get_rotated_sprite()
-        self.screen.blit(surf, rect)
+
+        for car in model.cars:
+            surf, rect = car.get_rotated_sprite()
+            self.screen.blit(surf, rect)
 
     def _draw_pause(self, model: GameModel):
         """Dessine l'écran de pause superposé à la scène de course actuelle
@@ -142,9 +144,24 @@ class GameView:
 
         if model.circuit is None:
             return
-        surf, rect = model.car.get_rotated_sprite()
+
+        for car in model.cars:
+            surf, rect = car.get_rotated_sprite()
+            self.screen.blit(surf, rect)
         self.screen.blit(surf, rect)
         options = [("Continuer (Entrée)", GameState.RACING),
                    ("Menu (échap)", GameState.CIRCUIT)]
 
         self._draw_drop_list(model, options)
+
+    def _draw_race_info(self, model: GameModel) -> None:
+        for i in range(len(model.cars)):
+            label = f"J{i + 1} : {model.laps[i]}/{LAPS} tours"
+            text = self.font.render(label, True, PLAYER_COLORS[i])
+            self.screen.blit(text, (10, 10 + i * 30))
+        if model.winner is not None:
+            banner = self.font.render(f"Joueur {model.winner + 1} VICTOIRE ! (Échap : retour au menu)",
+                                        True, COLOR_ACCENT)
+            self.screen.blit(banner, banner.get_rect(
+                center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
+
