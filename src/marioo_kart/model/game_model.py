@@ -8,16 +8,28 @@ from model.tile import BaseTile, TileAttr, ATTR_BUILDERS
 
 
 class GameModel:
-    """Représente le modèle global du jeu, gérant l'état actuel, le circuit et la voiture
+    """Représente le modèle global du jeu, gérant l'état, le circuit, les voitures et les tours.
 
     Attributs
-    --------
+    ---------
     state: str
-        État actuel du jeu (menu, course, etc.)
+        État actuel du jeu (menu, choix de circuit, course, pause).
     circuit: Circuit | None
-        Circuit chargé dans la partie
-    car: Car | None
-        Voiture présente dans la partie
+        Circuit chargé dans la partie.
+    cars: list[Car]
+        Liste des voitures en course.
+    selected_circuit: int
+        Index du circuit sélectionné dans CIRCUITS.
+    pointpassage: list[set[tuple[int, int]]]
+        Groupes de cases de points de passage adjacentes.
+    passed: list[set[int]]
+        Indices des points de passage franchis par chaque joueur sur le tour courant.
+    tours: list[int]
+        Nombre de tours validés par chaque joueur.
+    on_finish: list[bool]
+        État de présence de chaque joueur sur la ligne d'arrivée à l'image précédente.
+    winner: int | None
+        Index du joueur gagnant, ou None tant que la course n'est pas terminée.
     """
 
     def __init__(self):
@@ -31,20 +43,9 @@ class GameModel:
         self.tours: list[int] = []
         self.on_finish: list[bool] = []
 
-    def load_circuit(self, choice) -> None:
-        """Charge ou initialise le circuit (1 ou 2) du jeu sous forme d'une grille et fait apparaître la voiture"""
+    def load_circuit(self) -> None:
+        """Charge le circuit choisi, place les voitures et réinitialise l'état de la course."""
 
-        if choice == pygame.K_1:
-            self.selected_circuit = 0
-            # BaseTile.color = C1_COLOR
-        elif choice == pygame.K_2:
-            self.selected_circuit = 1
-            # BaseTile.color = C2_COLOR
-        elif choice == pygame.K_3:
-            self.selected_circuit = 2
-            # BaseTile.color = C3_COLOR
-
-         
         name, layout = CIRCUITS[self.selected_circuit]
         grid, starts = self.build_grid(layout, name)
         self.circuit = Circuit(grid=grid)
@@ -75,6 +76,18 @@ class GameModel:
         - 'R', 'I', 'H' définissent le terrain (route, glace, herbe).
         - 'L', 'C', 'B', 'V' ajoutent un TileAttr posé sur une tuile (par défaut ROUTE).
         - '1' et '2' enregistrent les positions de départ sur une tuile ROUTE.
+
+        Paramètres
+        ----------
+        layout: list
+            Matrice représentant le circuit.
+        name: str
+            Nom du circuit utilisé dans les messages d'erreur.
+
+        Retourne
+        --------
+        tuple[list[list[BaseTile]], dict[str, tuple[int, int]]]
+            Grille bidimensionnelle de BaseTile et dictionnaire des positions de départ ('1' et '2').
         """
         lines = ["".join(row) for row in layout]
         if len(lines) != GRID_ROWS or any(len(line) != GRID_COLS for line in lines):
@@ -104,19 +117,18 @@ class GameModel:
         return grid, starts
 
     def spawn_cars(self, starts: dict) -> None:
-        '''Spawns the two cars on the starting positions of the circuit.
-        Parameters:
-            starts (dict): The starting position (col, row) of each player, e.g. {'1': (7, 1), '2': (8, 1)}.
-        Returns:
-            None'''
-        self.cars = [Car(*starts["1"], PLAYER_COLORS[0]), #lieu de spawn 
+        """Place les voitures des deux joueurs sur leurs cases de départ.
+
+        Paramètres
+        ----------
+        starts: dict[str, tuple[int, int]]
+            Coordonnées de grille (col, row) pour '1' et '2'.
+        """
+        self.cars = [Car(*starts["1"], PLAYER_COLORS[0]),
                      Car(*starts["2"], PLAYER_COLORS[1])]
-        
-        
+
     def update(self) -> None:
-        '''Updates the game state, including the cars' positions if racing.
-        Returns:
-            None'''
+        """Met à jour le terrain actif, la physique des voitures et le comptage des tours."""
         if self.state != GameState.RACING or self.circuit is None:
             return
         if self.winner is not None:
@@ -131,7 +143,13 @@ class GameModel:
 
 
     def find_point_passage(self) -> list[set[tuple[int, int]]]:
-        """Regroupe les cases contenant un attribut PASSAGE adjacent."""
+        """Regroupe les cases contenant un attribut PASSAGE adjacent en points de passage.
+
+        Retourne
+        --------
+        list[set[tuple[int, int]]]
+            Liste des ensembles de coordonnées (col, row) formant chaque point de passage.
+        """
         cells = {
             (col, row)
             for row, line in enumerate(self.circuit.grid)
@@ -154,9 +172,7 @@ class GameModel:
         return groups
 
     def update_laps(self) -> None:
-        """Compte un tour quand une voiture entre sur la ligne d'arrivée après avoir franchi tous
-        les points de passage ; la première à atteindre TOURS tours gagne la course.
-        """
+        """Valide les points de passage, incrémente les tours sur la ligne d'arrivée et détecte le vainqueur."""
         for i, car in enumerate(self.cars):
             tile = self.circuit.get_tile_at_pixel(car.x, car.y)
             cell = (int(car.x // TILE_SIZE), int(car.y // TILE_SIZE))
@@ -181,12 +197,3 @@ class GameModel:
                     self.winner = i
 
             self.on_finish[i] = on_finish
-
-
-
-    def nokey(self) -> None:
-        """Traite le cas ou aucune touche est appuyée durant la course (Racing = True)"""
-        if self.state != GameState.RACING or self.circuit is None:
-            return 
-        if self.car.speed.magnitude() != 0.0 : 
-            self.car.speed = pygame.Vector(0.0)

@@ -52,14 +52,20 @@ class GameView:
         pygame.display.flip()
 
     def _draw_drop_list(self, model: GameModel, options: list, highlight: int = -1):
-        """Dessine une liste verticale de boutons d'options centrés à l'écran
+        """Dessine une liste verticale de boutons d'options centrés à l'écran.
 
         Paramètres
-        --------
+        ----------
         model: GameModel
-            Modèle contenant l'état actuel du jeu
+            Modèle contenant l'état actuel du jeu.
         options: list
-            Liste de tuples `(libellé, état_cible)` représentant chaque option
+            Liste de tuples (libellé, état_cible) représentant chaque option.
+        highlight: int
+            Indice de l'option mise en surbrillance (-1 si aucune).
+
+        Retourne
+        --------
+        None
         """
         for i, (label, _) in enumerate(options):
             y = 320 + i * 80

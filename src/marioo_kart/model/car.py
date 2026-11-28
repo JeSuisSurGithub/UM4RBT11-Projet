@@ -19,9 +19,41 @@ from constants import (
 )
 
 class Car:
-    """Représente une voiture avec vecteur vitesse pygame.Vector2 et physique de dérapage."""
+    """Représente une voiture dans le jeu, gérant sa position, son vecteur vitesse, son orientation et son dérapage.
 
+    Attributs
+    ---------
+    x: float
+        Position horizontale de la voiture en pixels.
+    y: float
+        Position verticale de la voiture en pixels.
+    speed: pygame.Vector2
+        Vecteur vitesse de la voiture (pixels par image).
+    angle: float
+        Orientation de la voiture en degrés (0° vers le haut, sens anti-horaire positif).
+    steer_agl: float
+        Angle de braquage actuel des roues en degrés.
+    tiletype: EnumTileType
+        Type de terrain actif sous la voiture, utilisé pour lire ses paramètres dans TILETYPES.
+    is_drifting: bool
+        Indique si la voiture est actuellement en dérapage.
+    color: tuple[int, int, int]
+        Couleur RGB principale de la voiture.
+    sprite: pygame.Surface
+        Surface graphique de base de la voiture.
+    """
     def __init__(self, start_col: int, start_row: int, color: tuple[int, int, int] = (255, 0, 0)):
+        """Initialise la voiture au centre d'une case de départ avec une vitesse et un braquage nuls.
+
+        Paramètres
+        ----------
+        start_col: int
+            Indice de colonne de la case de départ sur la grille.
+        start_row: int
+            Indice de ligne de la case de départ sur la grille.
+        color: tuple[int, int, int]
+            Couleur RGB de la voiture (rouge par défaut).
+        """
         self.x: float = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y: float = start_row * TILE_SIZE + TILE_SIZE // 2
         self.speed: pygame.Vector2 = pygame.Vector2(0.0, 0.0)
@@ -43,7 +75,17 @@ class Car:
         return self.speed.dot(self.get_forward())
 
     def accelerate(self, forward: float = 1.0) -> None:
-        """Applique une poussée longitudinale (+ avant, - arrière)."""
+        """Applique une poussée longitudinale (+ avant, - arrière) selon la traction du terrain.
+
+        Paramètres
+        ----------
+        forward: float
+            Facteur de poussée longitudinale (positif pour avancer, négatif pour reculer).
+
+        Retourne
+        --------
+        None
+        """
         traction = TILETYPES[self.tiletype].traction
         v_forward = self.get_forward()
 
@@ -53,7 +95,17 @@ class Car:
             self.speed.clamp_magnitude_ip(CAR_SPEED_MAX)
 
     def steer(self, direction: int) -> None:
-        """Modifie l'angle de braquage (+1 gauche, -1 droite, 0 recentrage)."""
+        """Modifie l'angle de braquage
+
+        Paramètres
+        ----------
+        direction: int
+            Direction du braquage (+1 pour gauche, -1 pour droite, 0 pour recentrer).
+
+        Retourne
+        --------
+        None
+        """
         if direction != 0:
             self.steer_agl += direction * CAR_STEERING_SPEED
         elif abs(self.steer_agl) <= CAR_STEERING_SPEED:
@@ -64,7 +116,11 @@ class Car:
         self.steer_agl = max(-CAR_MAX_STEERING, min(CAR_MAX_STEERING, self.steer_agl))
 
     def brake(self) -> None:
-        """Freine si la voiture avance, puis passe en marche arrière une fois arrêtée."""
+        """Freine si la voiture avance, puis passe en marche arrière une fois arrêtée.
+        Retourne
+        --------
+        None
+        """
 
         traction = TILETYPES[self.tiletype].traction
         forward_speed = self.get_speed()
@@ -77,18 +133,30 @@ class Car:
             self.accelerate(-1.0)
 
     def update_orientation(self) -> None:
-        """Fait pivoter la voiture selon sa vitesse signée et l'angle de braquage."""
+        """Fait pivoter la voiture selon sa vitesse signée et l'angle de braquage.
+        Retourne
+        --------
+        None
+        """
         turn_rate = self.get_speed() * math.tan(math.radians(self.steer_agl)) / CAR_WHEELBASE
         self.angle += math.degrees(turn_rate)
 
     def apply_friction(self) -> None:
-        """Applique les frottements de l'air sur la vitesse."""
+        """Applique les frottements de l'air sur la vitesse.
+        Retourne
+        --------
+        None
+        """
         self.speed *= 1.0 - CAR_AIR_FRICTION
         if self.speed.length() < 0.01:
             self.speed = pygame.Vector2(0.0, 0.0)
 
     def apply_grip(self) -> None:
-        """Réduit la vitesse latérale selon l'adhérence, détecte le dérapage et applique la friction de glisse."""
+        """Réduit la vitesse latérale selon l'adhérence, détecte le dérapage et applique la friction de glisse.
+        Retourne
+        --------
+        None
+        """
         v_forward = self.get_forward()
         speed = self.get_speed()
 
@@ -110,11 +178,24 @@ class Car:
             self.speed *= 1.0 - drift_grip
 
     def apply_terrain(self, tiletype) -> None:
-        """Met à jour le terrain actif sous la voiture."""
+        """Met à jour le type de terrain actif sous la voiture.
+
+        Paramètres
+        ----------
+        tiletype: EnumTileType
+            Type de terrain correspondant à une clé de TILETYPES.
+        Retourne
+        --------
+        None
+        """
         self.tiletype = tiletype
 
     def update_position(self) -> None:
-        """Met à jour frottements, orientation, adhérence latérale et position."""
+        """Applique les frottements, met à jour l'orientation et l'adhérence, puis déplace la voiture.
+        Retourne
+        --------
+        None
+        """
         self.apply_friction()
         self.update_orientation()
         self.apply_grip()
@@ -123,7 +204,11 @@ class Car:
         self.keep_on_screen()
 
     def keep_on_screen(self) -> None:
-        """Empêche la voiture de sortir de la grille du circuit."""
+        """Maintient la voiture dans les limites de la grille et annule sa vitesse en cas de butée.
+        Retourne
+        --------
+        None
+        """
         margin = CAR_HEIGHT / 2
         max_x = GRID_COLS * TILE_SIZE - margin
         max_y = GRID_ROWS * TILE_SIZE - margin
@@ -134,12 +219,24 @@ class Car:
             self.speed = pygame.Vector2(0.0, 0.0)
 
     def build_sprite(self) -> pygame.Surface:
+        """Crée et retourne la surface graphique représentant la voiture avant rotation.
+
+        Retourne
+        --------
+        pygame.Surface
+            Surface transparente contenant la carrosserie et le pare-brise de la voiture.
+        """
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
         pygame.draw.rect(surf, self.color, (0, 0, CAR_WIDTH, CAR_HEIGHT), border_radius=5)
         pygame.draw.rect(surf, (255, 200, 200), (4, 4, CAR_WIDTH - 8, 12), border_radius=3)
         return surf
 
-    def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
+    def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]: 
+        """Retourne le sprite pivoté selon l'angle courant et son rectangle centré sur la voiture.
+        Retourne
+        --------
+        None
+        """
         rotated = pygame.transform.rotate(self.sprite, self.angle)
         rect = rotated.get_rect(center=(int(self.x), int(self.y)))
         return rotated, rect

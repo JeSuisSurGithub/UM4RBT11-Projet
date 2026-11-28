@@ -31,6 +31,10 @@ class GameController:
     def __init__(self):
         """Initialise les composants principaux du jeu : affichage, horloge,
         modèle, vue, gestionnaire d'entrées et état d'exécution.
+
+        Retourne
+        --------
+        None
         """
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         self.clock = pygame.time.Clock()
@@ -40,7 +44,8 @@ class GameController:
         self.running = True
 
     def run(self) -> None:
-        """Lance la boucle principale du jeu.
+        """
+        Lance la boucle principale du jeu.
 
         Exécute continuellement la gestion des événements, la mise à jour logique
         et le rendu graphique tout en respectant le nombre d'images par seconde (FPS).
@@ -56,7 +61,12 @@ class GameController:
             self.clock.tick(FPS)
 
     def handle_events(self) -> None:
-        """Récupère et traite les événements de la file d'attente Pygame."""
+        """Récupère et traite les événements de la file d'attente Pygame.
+
+        Retourne
+        --------
+        None
+        """
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -64,10 +74,6 @@ class GameController:
 
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event.key)
-
-            #else:
-                #self.model.nokey()
-                # Traite le cas ou on appui sur aucune touche
 
     def handle_keydown(self, key: int) -> None:
         """Traite l'appui sur une touche spécifique en fonction de l'état actuel du jeu.
@@ -110,18 +116,29 @@ class GameController:
             self.quit()
 
     def handle_menu_circuit(self, key:int) -> None :
+        """Gère les entrées clavier lorsque le jeu se trouve dans le menu principal.
+
+        Paramètres
+        --------
+        key: int
+            Constante de la touche Pygame enfoncée.
+        """
         if key == pygame.K_DOWN:
             self.model.select_next_circuit()
         if key == pygame.K_UP:
             self.model.select_previous_circuit()
         if key == pygame.K_RETURN:
-            self.model.load_circuit(self.model.selected_circuit)
+            self.model.load_circuit()
             self.model.state = GameState.RACING
         if key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU
 
     def update(self) -> None:
-        """Met à jour la logique du jeu à chaque image si la course est active."""
+        """Met à jour la logique du jeu à chaque image si la course est active.
+        Retourne
+        --------
+        None
+        """
         if self.model.state != GameState.RACING:
             return
 
@@ -150,11 +167,19 @@ class GameController:
         car.steer(player_input['left'] - player_input['right'])
 
     def render(self) -> None:
-        """Dessine l'état actuel du jeu à l'écran via la vue."""
+        """Dessine l'état actuel du jeu à l'écran via la vue.
+        Retourne
+        --------
+        None
+        """
         self.view.draw(self.model)
 
     def quit(self) -> None:
-        """Arrête proprement l'exécution du jeu et ferme l'application Pygame."""
+        """Arrête proprement l'exécution du jeu et ferme l'application Pygame.
+        Retourne
+        --------
+        None
+        """
         self.running = False
         pygame.quit()
-        sys.exit()  
+        sys.exit()

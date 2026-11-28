@@ -49,6 +49,19 @@ class GameState:
     PAUSE = "pause"
 
 class EnumTileAttr:
+    """Définit les différents types d'attributs spéciaux d'une tuile.
+
+    Attributs
+    ---------
+    ARRIVEE: str
+        Attribut de ligne d'arrivée.
+    PASSAGE: str
+        Attribut de point de passage / checkpoint.
+    BONUS: str
+        Attribut de case bonus.
+    VIDE: str
+        Attribut de case vide / obstacle.
+    """
     ARRIVEE = "ARRIVEE"
     PASSAGE = "PASSAGE"
     BONUS = "BONUS"
@@ -56,12 +69,57 @@ class EnumTileAttr:
 
 
 class EnumTileType:
+    """Définit les différents types de terrain d'une tuile.
+
+    Attributs
+    ---------
+    ROUTE: str
+        Terrain de route standard.
+    GLACE: str
+        Terrain glacé à faible adhérence.
+    HERBE: str
+        Terrain d'herbe ralentissant la voiture.
+    """
     ROUTE = "ROUTE"
     GLACE = "GLACE"
     HERBE = "HERBE"
 
 class TileType:
+    """Regroupe les propriétés physiques et visuelles associées à un type de terrain.
+
+    Attributs
+    ---------
+    color: tuple[int, int, int]
+        Couleur RGB de remplissage de la tuile.
+    border_color: tuple[int, int, int]
+        Couleur RGB de la bordure de la tuile.
+    grip: float
+        Adhérence latérale maximale de la voiture sur ce terrain.
+    drift_grip: float
+        Friction appliquée pendant un dérapage sur ce terrain.
+    traction: float
+        Coefficient multiplicateur d'accélération et de freinage sur ce terrain.
+    """
     def __init__(self, color, border_color, grip, drift_grip, traction):
+        """Initialise les paramètres physiques et d'affichage d'un type de terrain.
+
+        Paramètres
+        ----------
+        color: tuple[int, int, int]
+            Couleur RGB de remplissage de la tuile.
+        border_color: tuple[int, int, int]
+            Couleur RGB de la bordure de la tuile.
+        grip: float
+            Adhérence latérale maximale sur ce terrain.
+        drift_grip: float
+            Friction de glisse pendant un dérapage.
+        traction: float
+            Coefficient de traction pour l'accélération et le freinage.
+
+        Retourne
+        --------
+        None
+        """
         self.color = color
         self.border_color = border_color
         self.grip = grip
