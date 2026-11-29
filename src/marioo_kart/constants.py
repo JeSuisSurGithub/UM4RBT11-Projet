@@ -51,7 +51,7 @@ class GameState:
     PAUSE = "pause"
 
 class EnumTileAttr:
-    """Définit les différents types d'attributs spéciaux d'une tuile.
+    """Définit les différents types d'attributs spéciaux d'une tuile (pour les blocs).
 
     Attributs
     ---------
@@ -205,7 +205,7 @@ CIRCUITS = [
         "RRRRRRRRRLRRRRRR",
         "RRRRRRRRVRRRRRRR",
         "RRRRRCRRRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRRRRVVRRRR",
         "RRRRRRRRRRRRRRRR",
         "HHHHHHHHHHHHHHHH",
         "HHHHHHHHCHHHHHHH",
