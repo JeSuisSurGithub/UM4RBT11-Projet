@@ -8,7 +8,7 @@ from model.tile import BaseTile, TileAttr, TILEATTRS
 
 
 class GameModel:
-    """Représente le modèle global du jeu, gérant l'état, le circuit, les voitures et les tours.
+    """Représente le modèle global du jeu, gérant l'état, le circuit, les voitures et les LAPS.
 
     Attributs
     ---------
@@ -24,8 +24,8 @@ class GameModel:
         Groupes de cases de points de passage adjacentes.
     passed: list[set[int]]
         Indices des points de passage franchis par chaque joueur sur le tour courant.
-    tours: list[int]
-        Nombre de tours validés par chaque joueur.
+    LAPS: list[int]
+        Nombre de LAPS validés par chaque joueur.
     on_finish: list[bool]
         État de présence de chaque joueur sur la ligne d'arrivée à l'image précédente.
     winner: int | None
@@ -40,7 +40,7 @@ class GameModel:
         self.selected_circuit: int = 0
         self.pointpassage: list[set] = []
         self.passed: list[set] = []
-        self.tours: list[int] = []
+        self.LAPS: list[int] = []
         self.on_finish: list[bool] = []
 
     def load_circuit(self) -> None:
@@ -52,7 +52,7 @@ class GameModel:
         self.spawn_cars(starts)
         self.pointpassage = self.find_point_passage()
         self.passed = [set() for _ in self.cars]
-        self.tours = [0 for _ in self.cars]
+        self.LAPS = [0 for _ in self.cars]
         self.on_finish = [False for _ in self.cars]
         self.winner = None
 
@@ -126,7 +126,7 @@ class GameModel:
                      Car(*starts["2"], PLAYER_COLORS[1])]
 
     def update(self) -> None:
-        """Met à jour le terrain actif, la physique des voitures et le comptage des tours."""
+        """Met à jour le terrain actif, la physique des voitures et le comptage des LAPS."""
         if self.state != GameState.RACING or self.circuit is None:
             return
         if self.winner is not None:
@@ -170,7 +170,7 @@ class GameModel:
         return groups
 
     def update_laps(self) -> None:
-        """Valide les points de passage, incrémente les tours sur la ligne d'arrivée et détecte le vainqueur."""
+        """Valide les points de passage, incrémente les LAPS sur la ligne d'arrivée et détecte le vainqueur."""
         for i, car in enumerate(self.cars):
             tile, _, _ = self.circuit.get_tile_at_pixel(car.x, car.y)
             cell = (int(car.x // TILE_SIZE), int(car.y // TILE_SIZE))
@@ -189,9 +189,9 @@ class GameModel:
                 and not self.on_finish[i]
                 and len(self.passed[i]) == len(self.pointpassage)
             ):
-                self.tours[i] += 1
+                self.LAPS[i] += 1
                 self.passed[i].clear()
-                if self.tours[i] >= TOURS and self.winner is None:
+                if self.LAPS[i] >= LAPS and self.winner is None:
                     self.winner = i
 
             self.on_finish[i] = on_finish

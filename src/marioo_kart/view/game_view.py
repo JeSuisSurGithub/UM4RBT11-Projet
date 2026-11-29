@@ -160,7 +160,7 @@ class GameView:
 
     def _draw_race_info(self, model: GameModel) -> None:
         for i in range(len(model.cars)):
-            label = f"J{i + 1} : {model.laps[i]}/{LAPS} tours"
+            label = f"J{i + 1} : {model.laps[i]}/{LAPS} LAPS"
             text = self.font.render(label, True, PLAYER_COLORS[i])
             self.screen.blit(text, (10, 10 + i * 30))
         if model.winner is not None:
