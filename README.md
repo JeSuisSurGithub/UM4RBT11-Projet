@@ -1,6 +1,6 @@
+# (Trouver un nom!!!)
 
-
-1. Répartition des tâches :
+## Tâches :
 
 - [X] Pouvoir accélérer / freiner. (elane, JSSG, Riadh)
 - [X] Pouvoir tourner. (elane, JSSG, Riadh)
@@ -26,14 +26,10 @@
 - [ ] Critère: Terrains (route, herbe, terre, glace, vide)
 - [ ] Critère: Impression générale (le jeu est-il agréable et facile à prendre en main)
 
-2. Planning :
-3. Python version : 3.14
-
-4. Utilisation des outils IA :
+## Utilisation des outils IA :
 - Pour écrire du code
 - Pour le débogage
 - Pour écrire des commentaires et des docstrings
-
 
 ## Installation
 
@@ -56,6 +52,7 @@
    ```.venv\Scripts\activate.bat``` (Windows CMD)
    OU <br>
    ```.venv\Scripts\Activate.ps1``` (Windows PowerShell)
+   <br>
    ```pip install -r requirements.txt``` (Installer les dépendances)
 
 ## 4. Lancer
