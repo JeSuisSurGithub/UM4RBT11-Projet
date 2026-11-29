@@ -20,6 +20,11 @@
 - [X] Afficher les voitures. (elane)
 - [X] Afficher les objets et les effets des objets. (Effet boost clinotage, JSSG)
 - [X] Menu de navigation. (JSSG)
+- [ ] Critère: Qualité de l’interface graphique
+- [ ] Critère: Dynamique des voitures (accélérer, freiner, tourner, mécanismes de dérapage)
+- [ ] Critère: Blocs (bloc de départ, points de passage, boosts, ligne d’arrivée)
+- [ ] Critère: Terrains (route, herbe, terre, glace, vide)
+- [ ] Critère: Impression générale (le jeu est-il agréable et facile à prendre en main)
 
 2. Planning :
 3. Python version : 3.14

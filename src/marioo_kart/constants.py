@@ -7,7 +7,7 @@ TILE_SIZE = 64
 GRID_COLS = 16
 GRID_ROWS = 12
 
-CAR_ACCEL = 0.2
+CAR_ACCEL = 0.1
 CAR_BOOST_SPEED = 2
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
@@ -163,8 +163,8 @@ TILETYPES = {
         ),
     EnumTileType.TERRE:
         TileType(
-            color = (20, 200, 20),
-            border_color = (10, 150, 10),
+            color = (84, 24, 15),
+            border_color = (96, 36, 25),
             grip = 0.009,
             drift_grip = 0.01,
             traction = 0.5,
