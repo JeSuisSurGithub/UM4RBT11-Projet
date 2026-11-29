@@ -73,7 +73,6 @@ class EnumTileAttr:
     BOOST = "BOOST"
 
 
-BOOST_TILE_POSITIONS = ((4, 3), (8, 6), (12, 9))
 class EnumTileType:
     """Définit les différents types de terrain d'une tuile.
 
@@ -160,19 +159,20 @@ TILETYPES = {
             traction = 0.5,
         ),
     EnumTileType.TERRE:
-        Terrain(
+        TileType(
             color = (20, 200, 20),
             border_color = (10, 150, 10),
-            lat_grip = 0.1,
-            drift_grip = 1.2
-            traction = 1.1,
+            grip = 0.009,
+            drift_grip = 0.01,
+            traction = 0.5,
         ),
     EnumTileType.BOOST:
-        Terrain(
+        TileType(
             color = (255, 170, 0),
-            lat_grip = 0.3,
-            drift_grip = 2.2,
-            traction = 2,
+            border_color = (250, 160, 10),
+            grip = 0.3,
+            drift_grip = 0.05,
+            traction = 3,
         )
 }
 
@@ -182,6 +182,8 @@ TERRAIN_CHARS = {
     "R": EnumTileType.ROUTE,
     "I": EnumTileType.GLACE,
     "H": EnumTileType.HERBE,
+    "T": EnumTileType.TERRE,
+    "V": EnumTileType.BOOST,
 }
 
 CIRCUITS = [
@@ -189,10 +191,10 @@ CIRCUITS = [
         "RRRRRRRRRRRRRRRR",
         "RRRRRRR12RRRRRRR",
         "RRRRRRRRRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRRRCRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
+        "TTTTTTTVVTTTTTTT",
+        "RRRRRRRRRRRRRVVV",
+        "RRRRRRRCRRRRRVVV",
+        "RRRRRRRRRRRRRVVV",
         "LLLLLLLLLLLLLLLL",
         "RRRRRRRRRRRRRRRR",
         "RRRRRRRRRRRRRRRR",
