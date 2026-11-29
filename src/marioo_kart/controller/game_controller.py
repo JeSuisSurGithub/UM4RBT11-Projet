@@ -8,7 +8,6 @@ from model.game_model import GameModel
 from view.game_view import GameView
 from controller.input_handler import InputHandler
 
-
 class GameController:
     """
     Contrôleur principal du jeu.
@@ -100,6 +99,10 @@ class GameController:
                 self.model.state = GameState.RACING
             elif key == pygame.K_ESCAPE:
                 self.model.state = GameState.CIRCUIT
+
+        elif state == GameState.END:
+            if key == pygame.K_ESCAPE:
+                self.model.state = GameState.MENU
 
 
     def handle_menu_key(self, key: int) -> None:

@@ -52,7 +52,7 @@ class GameModel:
         self.spawn_cars(starts)
         self.pointpassage = self.find_point_passage()
         self.passed = [set() for _ in self.cars]
-        self.LAPS = [0 for _ in self.cars]
+        self.laps = [0 for _ in self.cars]
         self.on_finish = [False for _ in self.cars]
         self.winner = None
 
@@ -62,7 +62,7 @@ class GameModel:
             None
         '''
         self.selected_circuit = (self.selected_circuit + 1) % len(CIRCUITS)
- 
+
     def select_previous_circuit(self) -> None:
         '''Selects the previous circuit in the menu, wrapping around if necessary.
         Returns:
@@ -72,10 +72,6 @@ class GameModel:
 
     def build_grid(self, layout: list, name: str) -> tuple[list[list[BaseTile]], dict[str, tuple[int, int]]]:
         """Construit la grille de BaseTile à partir d'une matrice de caractères.
-
-        - 'R', 'I', 'H' définissent le terrain (route, glace, herbe).
-        - 'L', 'C', 'B', 'V' ajoutent un TileAttr posé sur une tuile (par défaut ROUTE).
-        - '1' et '2' enregistrent les positions de départ sur une tuile ROUTE.
 
         Paramètres
         ----------
@@ -134,12 +130,11 @@ class GameModel:
         if self.state != GameState.RACING or self.circuit is None:
             return
         if self.winner is not None:
-            return 
+            return
         for car in self.cars:
-
             tile, col, row = self.circuit.get_tile_at_pixel(car.x, car.y)
             if tile is not None:
-                car.apply_terrain(tile.type, (col, row), tile.attr)
+                car.apply_tile(tile.type, (col, row), tile.attr)
             car.update_position()
         self.update_laps()
 
@@ -193,9 +188,10 @@ class GameModel:
                 and not self.on_finish[i]
                 and len(self.passed[i]) == len(self.pointpassage)
             ):
-                self.LAPS[i] += 1
+                self.laps[i] += 1
                 self.passed[i].clear()
-                if self.LAPS[i] >= LAPS and self.winner is None:
+                if self.laps[i] >= LAPS and self.winner is None:
                     self.winner = i
+                    self.state = GameState.END
 
             self.on_finish[i] = on_finish

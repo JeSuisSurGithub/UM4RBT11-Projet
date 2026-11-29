@@ -37,6 +37,10 @@ class Car:
         Angle de braquage actuel des roues en degrés.
     tiletype: EnumTileType
         Type de terrain actif sous la voiture, utilisé pour lire ses paramètres dans TILETYPES.
+    tileattr: EnumTileAttr
+        Type d'attribut spécial actif sur la tuile
+    last_non_void_tile_pos: Tuple[int, int]
+        Coordonnées de la dernière tuile non vide
     is_drifting: bool
         Indique si la voiture est actuellement en dérapage.
     color: tuple[int, int, int]
@@ -68,7 +72,6 @@ class Car:
         self.is_drifting: bool = False
         self.color = color
         self.sprite = self.build_sprite()
-        self.done_boost: bool = True
 
     def get_forward(self) -> pygame.Vector2:
         """Retourne le vecteur unitaire d'orientation (0° = haut, + = gauche)."""
@@ -189,13 +192,17 @@ class Car:
             drift_grip = TILETYPES[self.tiletype].drift_grip
             self.speed *= 1.0 - drift_grip
 
-    def apply_terrain(self, tiletype, tile_cr, tileattr) -> None:
+    def apply_tile(self, tiletype, tile_cr, tileattr) -> None:
         """Met à jour le type de terrain actif sous la voiture.
 
         Paramètres
         ----------
         tiletype: EnumTileType
             Type de terrain correspondant à une clé de TILETYPES.
+        tile_cr: Tuple[int, int]
+            Position Column, Rows de la tuile
+        tilattr: EnumTileAttr
+            Attribut spécial de la tuile
         Retourne
         --------
         None
@@ -223,7 +230,7 @@ class Car:
         self.snap_back()
 
     def snap_back(self) -> None:
-        """Maintient la voiture dans les limites de la grille et annule sa vitesse en cas de butée.
+        """Maintient la voiture hors du vide et des limites de la grille et annule sa vitesse.
         Retourne
         --------
         None
