@@ -1,5 +1,5 @@
 import pygame
-from constants import TILE_SIZE, TILETYPES, EnumTileType, EnumTileAttr
+from constants import FONT_NAME, TILE_SIZE, TILETYPES, EnumTileType, EnumTileAttr
 
 class TileAttr:
     """Élément logique optionnel porté par une tuile (arrivée, checkpoint, bonus, vide).
@@ -44,7 +44,7 @@ class TileAttr:
         """
 
         if self.label:
-            font = pygame.font.SysFont("Arial", tile_size // 2, bold=True)
+            font = pygame.font.SysFont(FONT_NAME, tile_size // 2, bold=True)
             glyph = font.render(self.label, True, (255, 255, 255))
             surface.blit(glyph, glyph.get_rect(center=(tile_size // 2, tile_size // 2)))
 
@@ -113,7 +113,7 @@ class BaseTile:
             return self.sprite
         surface = pygame.Surface((tile_size, tile_size), pygame.SRCALPHA)
         surface.fill(TILETYPES[self.type].color)
-        pygame.draw.rect(surface, TILETYPES[self.type].border_color, surface.get_rect(), 2)
+        # pygame.draw.rect(surface, TILETYPES[self.type].border_color, surface.get_rect(), 2)
 
         if self.attr is not None:
             self.attr.draw(surface, tile_size)

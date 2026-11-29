@@ -1,7 +1,7 @@
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, CIRCUITS, PLAYER_COLORS, LAPS,
-    COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
+    COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER, FONT_NAME,
     GameState
 )
 from model.game_model import GameModel
@@ -27,7 +27,7 @@ class GameView:
             Surface de la fenêtre du jeu
         """
         self.screen = screen
-        self.font = pygame.font.SysFont("Arial", 24)
+        self.font = pygame.font.SysFont(FONT_NAME, 24)
 
     def draw(self, model: GameModel) -> None:
         """Met à jour l'affichage de l'écran en fonction de l'état actuel du modèle de jeu

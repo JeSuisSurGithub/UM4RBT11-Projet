@@ -29,6 +29,7 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
+FONT_NAME = "Arial"
 
 class GameState:
     """Définit les différents états possibles du jeu
