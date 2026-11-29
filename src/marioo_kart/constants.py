@@ -186,7 +186,7 @@ TILETYPES = {
         )
 }
 
-TOURS = 1
+LAPS = 1
 
 TERRAIN_CHARS = {
     "R": EnumTileType.ROUTE,
