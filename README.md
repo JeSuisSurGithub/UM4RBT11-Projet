@@ -11,23 +11,23 @@
 - [-] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane, Riadh)
 - [-] Terre : traction moyenne, très facile de déraper, frottements intermédiaires en dérapage. (Riadh)
 - [X] Glace : faible traction, difficile de ne pas déraper, presque aucun frottement en dérapage. (elane, JSSG)
-- [-] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG, Riadh)
+- [X] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG, Riadh)
 - [X] Points de passage. (elane, JSSG)
 - [X] Lignes d’arrivée. (elane, JSSG)
 - [X] Boosts. (Riadh, JSSG)
 - [X] Blocs de départ. (elane, JSSG)
 - [X] Afficher le circuit. ()
 - [X] Afficher les voitures. (elane)
-- [-] Afficher les objets et les effets des objets. (Effet boost, )
+- [X] Afficher les objets et les effets des objets. (Effet boost clinotage, JSSG)
 - [X] Menu de navigation. (JSSG)
 
 2. Planning :
 3. Python version : 3.14
 
 4. Utilisation des outils IA :
-   Rédaction des Docstring
-   Demande des commandes pour créer et activer un environnement virtuel de python.
-   Demande pour les structures à employer
+- Pour écrire du code
+- Pour le débogage
+- Pour écrire des commentaires et des docstrings
 
 
 ## Installation

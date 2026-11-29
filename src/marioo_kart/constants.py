@@ -8,7 +8,7 @@ GRID_COLS = 16
 GRID_ROWS = 12
 
 CAR_ACCEL = 0.2
-CAR_BOOST_SPEED = 5
+CAR_BOOST_SPEED = 2
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
@@ -190,46 +190,46 @@ TERRAIN_CHARS = {
 }
 
 CIRCUITS = [
-    ("Circuit 1", [
+    ("Aspirateur", [
+        "TTTTTTTTTTTTTTTT",
+        "TLRRCRRRRRRRRRCT",
+        "TRRRRRRRRRRRRRRT",
+        "TR>1H2HHHHHHH>RT",
+        "TR>H>>>>>>>>H>RT",
+        "TR>H>VVVVVV>H>RT",
+        "TR>H>VVVVVV>H>RT",
+        "TR>H>>>>>>>>H>RT",
+        "TR>HHHHHHHHHH>RT",
+        "TRRRRRRRRRRRRRRT",
+        "TCRRRRRRRRRRRRCT",
+        "TTTTTTTTTTTTTTTT",
+    ]),
+    ("GlaglaWorld", [
+        "VRRRR12RRRRRRRRV",
+        "VHHHHHHHHHHHHHHV",
+        "VRIIIII>>IIIIIRV",
+        "VRICIII>>IIICIRV",
+        "VRIIIITTTTIIIIRV",
+        "VRIIIITTTTIIIIRV",
+        "VRIIIITTTTIIIIRV",
+        "VRICIIIILIIICIRV",
+        "VRIIIIIILIIIIIRV",
+        "VHHHHHHHHHHHHHHV",
+        "VRRRRRRRRRRRRRRV",
+        "VRRRRRRRRRRRRRRV",
+    ]),
+    ("Debug", [
         "RRRRRRRRRRRRRRRR",
         "RRRRRRR12RRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-        "TTTTTTTVVTTTTTTT",
-        "R>>RRRRRRRRRRVVV",
-        "R>>RRRRCRRRRRVVV",
-        "R>>RRRRRRRRRRVVV",
-        "LLLLLLLLLLLLLLLL",
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRVRRRRCRRRRR",
-        "RRRRRBBRRRRRRRRR",
+        "IIIIIIIIIIIIIIII",
+        "IIIIIIIIIIIIIIII",
+        "HHHHHHHHHHHHHHHH",
+        "HHHHHHHLLHHHHHHH",
+        "TTTTTTTTTTTTTTTT",
+        "TTTTTTTTTTTTTTTT",
+        "VVCCCCCCCCCCCCVV",
+        "VVCCCCCCCCCCCCVV",
+        ">>>>>>>>>>>>>>>>",
+        ">>>>>>>>>>>>>>>>",
     ]),
-    ("Circuit 2", [
-        "RRRRRRRRRLRRRRRR",
-        "RRRRRRRRVRRRRRRR",
-        "RRRRRCRRRRRRRRRR",
-        "RRRRRRRRRRVVRRRR",
-        "RRRRRRRRRRRRRRRR",
-        "HHHHHHHHHHHHHHHH",
-        "HHHHHHHHCHHHHHHH",
-        "HHHHHHHHHHHHHHHH",
-        "HHHHHHHHHHHHHHHH",
-        "RRRRRBRRRRRCRRRR",
-        "RR12RRRRRRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-    ]),
-    ("Circuit 3", [
-        "RBRRRRRRRLRRRRRR",
-        "RRVRCRRRRRRRRRRR",
-        "RRIIIIIIIIIIIIRR",
-        "RRIIIIIIIIIIIIRR",
-        "RRIIIIRRRRIIIIRR",
-        "RRIIIIRRRRIIIIRR",
-        "RRIIIIRRRCIIIIRR",
-        "RRIIIIIIIIIIIIRR",
-        "RRIIIIIIIIIIIIRR",
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRR12RRRRRRRR",
-        "RRRRRRRRRRRRRRRR",
-]),
 ]
