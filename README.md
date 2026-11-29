@@ -8,14 +8,14 @@
 - [X] Dynamique réaliste de la voiture lorsqu’elle ne dérape pas. (elane, JSSG, Riadh)
 - [X] Dynamique réaliste de la voiture lorsqu’elle dérape. (elane, JSSG, Riadh)
 - [X] Route : traction élevée, difficile de déraper, frottements très importants en dérapage. (elane, JSSG)
-- [-] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane)
+- [-] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane, Riadh)
 - [-] Terre : traction moyenne, très facile de déraper, frottements intermédiaires en dérapage. (Riadh)
 - [X] Glace : faible traction, difficile de ne pas déraper, presque aucun frottement en dérapage. (elane, JSSG)
-- [-] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG)
-- [-] Points de passage. (elane)
-- [-] Lignes d’arrivée. (elane)
+- [-] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG, Riadh)
+- [X] Points de passage. (elane, JSSG)
+- [X] Lignes d’arrivée. (elane, JSSG)
 - [X] Boosts. (Riadh, JSSG)
-- [-] Blocs de départ. (elane)
+- [X] Blocs de départ. (elane, JSSG)
 - [X] Afficher le circuit. ()
 - [X] Afficher les voitures. (elane)
 - [-] Afficher les objets et les effets des objets. (Effet boost, )
@@ -44,14 +44,16 @@
    ```git clone https://github.com/JeSuisSurGithub/UM4RBT11-Projet```
 
 ## 3. Mettre en place l'environnement
-   ```python3 -m venv venv```
+   ```python3 -m venv venv``` (Créer l'environnement)
+   <br>
    ```source venv/bin/activate``` (Linux)
    OU <br>
    ```.venv\Scripts\activate.bat``` (Windows CMD)
    OU <br>
    ```.venv\Scripts\Activate.ps1``` (Windows PowerShell)
-   ```pip install -r requirements.txt```
+   ```pip install -r requirements.txt``` (Installer les dépendances)
 
 ## 4. Lancer
    ```cd src/marioo_kart```
+   <br>
    ```python3 main.py```

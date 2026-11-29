@@ -261,5 +261,10 @@ class Car:
         None
         """
         rotated = pygame.transform.rotate(self.sprite, self.angle)
+
+        if self.tileattr != None and self.tileattr.kind == EnumTileAttr.BOOST:
+            if (pygame.time.get_ticks() // 33) % 2 == 0:
+                rotated = pygame.Surface(rotated.get_size(), pygame.SRCALPHA)
+
         rect = rotated.get_rect(center=(int(self.x), int(self.y)))
         return rotated, rect
