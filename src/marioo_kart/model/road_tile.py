@@ -1,5 +1,5 @@
 import pygame
-from constants import TILE_SIZE, TERRAINS
+from constants import TILE_SIZE, TileType, TERRAINS
 
 class RoadTile:
     """Représente une tuile individuelle de route sur le circuit
@@ -27,7 +27,7 @@ class RoadTile:
         self.col = col
         self.row = row
         self.sprite: pygame.Surface | None = None
-        self.type : TileType | None
+        self.type: TileType = TileType.ROAD
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
         """Génère et renvoie la surface graphique représentant la tuile de route

@@ -1,6 +1,6 @@
 from model.road_tile import RoadTile
 from constants import TILE_SIZE, Terrain 
-
+import pygame
 
 class Circuit:
     """Représente le circuit du jeu sous forme d'une grille de tuiles de route
@@ -87,27 +87,4 @@ class Circuit:
         """
         return self.rows * TILE_SIZE
 
-TERRAINS = {
-    "ROUTE":
-        Terrain(
-            color = (127, 127, 127),
-            traction = 2,
-            lat_grip = 0.3,
-            drift_threshold = 2.2,
-        ),
-    "GLACE":
-        Terrain(
-            color = (0, 0, 255),
-            traction = 0.5,
-            lat_grip = 0.03,
-            drift_threshold=0.22
-        ),
-    "TERRE":
-        Terrain(
-            color = (20, 200, 20),
-            traction = 1.1,
-            lat_grip = 0.1,
-            drift_threshold= 1.2
-        )
     
-}

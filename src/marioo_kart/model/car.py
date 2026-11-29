@@ -1,7 +1,7 @@
 import math
 import pygame
 from constants import (
-    CAR_ACCEL, CAR_SPEED_MAX, CAR_ANGULAR_ACCEL, CAR_BRAKE,
+    CAR_ACCEL, CAR_SPEED_MAX, CAR_BOOST_SPEED, CAR_ANGULAR_ACCEL, CAR_BRAKE,
     CAR_ANGULAR_DECAY, CAR_SPEED_DECAY, OVERDRIFT_WEIGHT,
     CAR_WIDTH, CAR_HEIGHT,
     TILE_SIZE, WINDOW_HEIGHT, WINDOW_WIDTH, TileType, TERRAINS
@@ -41,7 +41,7 @@ class Car:
         self.agl_speed: float = 0.0
         self.speed: pygame.Vector2 = pygame.Vector2(0.0, 0.0)
         self.sprite = self.build_sprite()
-        self.tiletype: TileType | None = TileType.ROUTE
+        self.tiletype: TileType | None = TileType.ROAD
 
     def decay2rate(scalar, decay):
         """
@@ -101,13 +101,17 @@ class Car:
         self.speed.x *= Car.decay2rate(norm, CAR_BRAKE * terrain.traction)
         self.speed.y *= Car.decay2rate(norm, CAR_BRAKE * terrain.traction)
 
-    def update_position(self, tiletype: TileType) -> None:
+    def update_position(self, tiletype) -> None:
         """
             Met à jour la position verticale de la voiture en fonction de sa vitesse actuelle
         """
         rad = math.radians(self.angle)
         forward = pygame.Vector2(math.sin(rad), -math.cos(rad))
-        right = pygame.Vector2(math.sin(rad - (math.pi / 2.0)), -math.cos(rad - (math.pi / 2.0)))
+        right = pygame.Vector2(-math.cos(rad), -math.sin(rad))
+
+        if tiletype == TileType.BOOST and self.tiletype != TileType.BOOST:
+            self.speed += CAR_BOOST_SPEED * forward
+            self.speed.clamp_magnitude_ip(CAR_SPEED_MAX + CAR_BOOST_SPEED)
 
         v_forward = self.speed.dot(forward)
         v_right = self.speed.dot(right)

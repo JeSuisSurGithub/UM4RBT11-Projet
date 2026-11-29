@@ -8,6 +8,7 @@ GRID_ROWS = 12
 
 CAR_ACCEL = 0.1
 CAR_SPEED_MAX = 9
+CAR_BOOST_SPEED = 3
 CAR_SPEED_DECAY = 0.1
 CAR_ANGULAR_ACCEL = 0.1
 CAR_ANGULAR_DECAY = 0.5
@@ -43,6 +44,10 @@ class TileType:
     ROAD = "ROUTE"
     GLASS = "GLACE"
     EARTH = "TERRE"
+    BOOST = "BOOST"
+
+
+BOOST_TILE_POSITIONS = ((4, 3), (8, 6), (12, 9))
 
 class Terrain:
     def __init__(self, color, traction, lat_grip, drift_threshold):
@@ -51,3 +56,34 @@ class Terrain:
         self.lat_grip = lat_grip
         self.drift_threshold = drift_threshold
 
+TERRAINS = {
+    "ROUTE":
+        Terrain(
+            color = (127, 127, 127),
+            traction = 2,
+            lat_grip = 0.3,
+            drift_threshold = 2.2,
+        ),
+    "GLACE":
+        Terrain(
+            color = (0, 0, 255),
+            traction = 0.5,
+            lat_grip = 0.03,
+            drift_threshold=0.22
+        ),
+    "TERRE":
+        Terrain(
+            color = (20, 200, 20),
+            traction = 1.1,
+            lat_grip = 0.1,
+            drift_threshold= 1.2
+        ),
+    "BOOST":
+        Terrain(
+            color = (255, 170, 0),
+            traction = 2,
+            lat_grip = 0.3,
+            drift_threshold = 2.2,
+        )
+    
+}
