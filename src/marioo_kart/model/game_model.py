@@ -100,9 +100,11 @@ class GameModel:
             grid_row: list[BaseTile] = []
             for col, char in enumerate(line):
                 tile_type = TERRAIN_CHARS.get(char, EnumTileType.ROUTE)
-                attr = TILEATTRS[char]() if char in TILEATTRS else None
+                attr = None
+                if char in TILEATTRS:
+                    attr = TILEATTRS[char]()
 
-                if char in ("1", "2"):
+                if attr != None and attr.kind in [EnumTileAttr.DEPART1, EnumTileAttr.DEPART2]:
                     starts[char] = (col, row)
 
                 tile = BaseTile(col=col, row=row, attr=attr)
@@ -135,9 +137,9 @@ class GameModel:
             return 
         for car in self.cars:
 
-            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            tile, col, row = self.circuit.get_tile_at_pixel(car.x, car.y)
             if tile is not None:
-                car.apply_terrain(tile.type)
+                car.apply_terrain(tile.type, (col, row))
             car.update_position()
         self.update_laps()
 
@@ -174,7 +176,7 @@ class GameModel:
     def update_laps(self) -> None:
         """Valide les points de passage, incrémente les tours sur la ligne d'arrivée et détecte le vainqueur."""
         for i, car in enumerate(self.cars):
-            tile = self.circuit.get_tile_at_pixel(car.x, car.y)
+            tile, _, _ = self.circuit.get_tile_at_pixel(car.x, car.y)
             cell = (int(car.x // TILE_SIZE), int(car.y // TILE_SIZE))
 
             attr = getattr(tile, "attr", None) if tile is not None else None

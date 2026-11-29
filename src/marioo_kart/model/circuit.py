@@ -62,7 +62,7 @@ class Circuit:
         """
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
-        return self.get_tile(col, row)
+        return self.get_tile(col, row), col, row
 
     def pixel_width(self) -> int:
         """Calcule et renvoie la largeur totale du circuit en pixels
@@ -110,7 +110,7 @@ class Circuit:
         ValueError
             Si la matrice n'a pas les bonnes dimensions ou s'il manque un départ.
         """
-        lines = ["".join(row) for row in layout]
+        lines = layout
         if len(lines) != GRID_ROWS or any(len(line) != GRID_COLS for line in lines):
             raise ValueError(
                 f"{name} : il faut {GRID_ROWS} lignes de {GRID_COLS} caractères")
