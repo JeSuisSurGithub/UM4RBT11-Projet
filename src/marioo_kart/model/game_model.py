@@ -139,7 +139,7 @@ class GameModel:
 
             tile, col, row = self.circuit.get_tile_at_pixel(car.x, car.y)
             if tile is not None:
-                car.apply_terrain(tile.type, (col, row))
+                car.apply_terrain(tile.type, (col, row), tile.attr)
             car.update_position()
         self.update_laps()
 

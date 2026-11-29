@@ -15,6 +15,7 @@ from constants import (
     TILE_SIZE,
     GRID_COLS,
     GRID_ROWS,
+    EnumTileAttr,
     EnumTileType,
     TILETYPES,
 )
@@ -62,6 +63,7 @@ class Car:
         self.steer_agl: float = 0.0
 
         self.tiletype: EnumTileType = EnumTileType.ROUTE
+        self.tileattr: EnumTileAttr = None
         self.last_non_void_tile_pos = (0, 0)
         self.is_drifting: bool = False
         self.color = color
@@ -93,10 +95,16 @@ class Car:
         v_forward = self.get_forward()
 
         coef = (forward * CAR_ACCEL * traction)
-        if self.tiletype == EnumTileType.BOOST:
+        if self.tileattr != None and self.tileattr.kind == EnumTileAttr.BOOST:
             coef *= CAR_BOOST_SPEED
 
         self.speed += v_forward * coef
+
+        if self.speed.length_squared() > 0:
+            if self.tileattr != None and self.tileattr.kind == EnumTileAttr.BOOST:
+                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX + CAR_BOOST_SPEED)
+            else:
+                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX)
 
     def steer(self, direction: int) -> None:
         """Modifie l'angle de braquage
@@ -181,7 +189,7 @@ class Car:
             drift_grip = TILETYPES[self.tiletype].drift_grip
             self.speed *= 1.0 - drift_grip
 
-    def apply_terrain(self, tiletype, tile_cr) -> None:
+    def apply_terrain(self, tiletype, tile_cr, tileattr) -> None:
         """Met à jour le type de terrain actif sous la voiture.
 
         Paramètres
@@ -195,6 +203,7 @@ class Car:
         if tiletype != EnumTileType.VIDE:
             self.last_non_void_tile_pos = tile_cr
         self.tiletype = tiletype
+        self.tileattr = tileattr
 
     def update_position(self) -> None:
         """Applique les frottements, met à jour l'orientation et l'adhérence, puis déplace la voiture.

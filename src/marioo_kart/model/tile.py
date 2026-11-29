@@ -54,7 +54,6 @@ TILEATTRS = {
     "L": lambda: TileAttr(kind=EnumTileAttr.ARRIVEE, label="L"),
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BONUS, label="B"),
-    "V": lambda: TileAttr(kind=EnumTileAttr.VIDE, label="V"),
     ">": lambda: TileAttr(kind=EnumTileAttr.BOOST, label=">"),
 }
 

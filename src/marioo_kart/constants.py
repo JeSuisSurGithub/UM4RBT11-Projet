@@ -70,7 +70,6 @@ class EnumTileAttr:
     ARRIVEE = "ARRIVEE"
     PASSAGE = "PASSAGE"
     BONUS = "BONUS"
-    VIDE = "VIDE"
     BOOST = "BOOST"
 
 
@@ -90,7 +89,6 @@ class EnumTileType:
     GLACE = "GLACE"
     HERBE = "HERBE"
     TERRE = "TERRE"
-    BOOST = "BOOST"
     VIDE = "VIDE"
 
 class TileType:
@@ -168,14 +166,6 @@ TILETYPES = {
             drift_grip = 0.01,
             traction = 0.5,
         ),
-    EnumTileType.BOOST:
-        TileType(
-            color = (255, 170, 0),
-            border_color = (250, 160, 10),
-            grip = 0.3,
-            drift_grip = 0.05,
-            traction = 3,
-        ),
     EnumTileType.VIDE:
         TileType(
             color = (0, 0, 0),
@@ -193,7 +183,6 @@ TERRAIN_CHARS = {
     "I": EnumTileType.GLACE,
     "H": EnumTileType.HERBE,
     "T": EnumTileType.TERRE,
-    "S": EnumTileType.BOOST,
     "V": EnumTileType.VIDE,
 }
 
