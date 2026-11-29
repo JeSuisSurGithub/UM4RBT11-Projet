@@ -1,6 +1,10 @@
 import math
 import pygame
 from constants import (
+    GRID_COLS,
+    GRID_ROWS,
+    TILE_SIZE,
+
     CAR_ACCEL,
     CAR_SPEED_MAX,
     CAR_BOOST_SPEED,
@@ -12,9 +16,7 @@ from constants import (
     CAR_HEIGHT,
     CAR_WHEELBASE,
     DRIFT_GRIP_RATIO,
-    TILE_SIZE,
-    GRID_COLS,
-    GRID_ROWS,
+
     EnumTileAttr,
     EnumTileType,
     TILETYPES,

@@ -8,7 +8,8 @@ GRID_COLS = 16
 GRID_ROWS = 12
 
 CAR_ACCEL = 0.1
-CAR_BOOST_SPEED = 2.5
+
+CAR_BOOST_SPEED = 2
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
@@ -29,6 +30,7 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
+FONT_NAME = "Arial"
 
 class GameState:
     """Définit les différents états possibles du jeu
@@ -163,8 +165,8 @@ TILETYPES = {
         ),
     EnumTileType.TERRE:
         TileType(
-            color = (20, 200, 20),
-            border_color = (10, 150, 10),
+            color = (84, 24, 15),
+            border_color = (96, 36, 25),
             grip = 0.009,
             drift_grip = 0.01,
             traction = 0.5,

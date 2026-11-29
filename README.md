@@ -1,6 +1,6 @@
+# (Trouver un nom!!!)
 
-
-1. Répartition des tâches :
+## Tâches :
 
 - [X] Pouvoir accélérer / freiner. (elane, JSSG, Riadh)
 - [X] Pouvoir tourner. (elane, JSSG, Riadh)
@@ -8,8 +8,8 @@
 - [X] Dynamique réaliste de la voiture lorsqu’elle ne dérape pas. (elane, JSSG, Riadh)
 - [X] Dynamique réaliste de la voiture lorsqu’elle dérape. (elane, JSSG, Riadh)
 - [X] Route : traction élevée, difficile de déraper, frottements très importants en dérapage. (elane, JSSG)
-- [-] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane, Riadh)
-- [-] Terre : traction moyenne, très facile de déraper, frottements intermédiaires en dérapage. (Riadh)
+- [X] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane, Riadh)
+- [X] Terre : traction moyenne, très facile de déraper, frottements intermédiaires en dérapage. (Riadh)
 - [X] Glace : faible traction, difficile de ne pas déraper, presque aucun frottement en dérapage. (elane, JSSG)
 - [X] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG, Riadh)
 - [X] Points de passage. (elane, JSSG)
@@ -20,15 +20,16 @@
 - [X] Afficher les voitures. (elane)
 - [X] Afficher les objets et les effets des objets. (Effet boost clinotage, JSSG)
 - [X] Menu de navigation. (JSSG)
+- [ ] Critère: Qualité de l’interface graphique
+- [ ] Critère: Dynamique des voitures (accélérer, freiner, tourner, mécanismes de dérapage)
+- [ ] Critère: Blocs (bloc de départ, points de passage, boosts, ligne d’arrivée)
+- [ ] Critère: Terrains (route, herbe, terre, glace, vide)
+- [ ] Critère: Impression générale (le jeu est-il agréable et facile à prendre en main)
 
-2. Planning :
-3. Python version : 3.14
-
-4. Utilisation des outils IA :
+## Utilisation des outils IA :
 - Pour écrire du code
 - Pour le débogage
 - Pour écrire des commentaires et des docstrings
-
 
 ## Installation
 
@@ -44,14 +45,19 @@
    ```git clone https://github.com/JeSuisSurGithub/UM4RBT11-Projet```
 
 ## 3. Mettre en place l'environnement
-   ```python3 -m venv venv``` (Créer l'environnement)
-   <br>
+### Créer l'environnement
+   ```python3 -m venv venv```
+
+### Activer l'environnement
+
    ```source venv/bin/activate``` (Linux)
    OU <br>
    ```.venv\Scripts\activate.bat``` (Windows CMD)
    OU <br>
    ```.venv\Scripts\Activate.ps1``` (Windows PowerShell)
-   ```pip install -r requirements.txt``` (Installer les dépendances)
+
+### Installer les dépendances
+   ```pip install -r requirements.txt```
 
 ## 4. Lancer
    ```cd src/marioo_kart```
