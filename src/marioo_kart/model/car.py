@@ -208,7 +208,9 @@ class Car:
         None
         """
         if tiletype != EnumTileType.VIDE:
-            self.last_non_void_tile_pos = tile_cr
+            if tileattr != None and tileattr.kind == EnumTileAttr.PASSAGE :
+                self.last_non_void_tile_pos = tile_cr
+        
         self.tiletype = tiletype
         self.tileattr = tileattr
 
@@ -221,6 +223,7 @@ class Car:
         self.apply_friction()
         self.update_orientation()
         self.apply_grip()
+
 
         self.x += self.speed.x
         self.y += self.speed.y
