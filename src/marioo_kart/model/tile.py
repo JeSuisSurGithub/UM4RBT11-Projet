@@ -42,10 +42,6 @@ class TileAttr:
         --------
         None
         """
-        if self.kind == EnumTileAttr.VIDE:
-            surface.fill((1, 5, 0))
-            pygame.draw.rect(surface, (255, 255, 255), surface.get_rect(), 2)
-            return
 
         if self.label:
             font = pygame.font.SysFont("Arial", tile_size // 2, bold=True)
@@ -53,11 +49,13 @@ class TileAttr:
             surface.blit(glyph, glyph.get_rect(center=(tile_size // 2, tile_size // 2)))
 
 TILEATTRS = {
+    "1": lambda: TileAttr(kind=EnumTileAttr.DEPART1, label="1"),
+    "2": lambda: TileAttr(kind=EnumTileAttr.DEPART2, label="2"),
     "L": lambda: TileAttr(kind=EnumTileAttr.ARRIVEE, label="L"),
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BONUS, label="B"),
-    "V": lambda: TileAttr(kind=EnumTileAttr.VIDE, label=""),
-    "Boost": lambda: TileAttr(kind=EnumTileAttr.BOOST, label=">>"),
+    "V": lambda: TileAttr(kind=EnumTileAttr.VIDE, label="V"),
+    ">": lambda: TileAttr(kind=EnumTileAttr.BOOST, label=">"),
 }
 
 class BaseTile:
@@ -115,7 +113,7 @@ class BaseTile:
         """
         if self.sprite and self.sprite.get_width() == tile_size:
             return self.sprite
-        surface = pygame.Surface((tile_size, tile_size))
+        surface = pygame.Surface((tile_size, tile_size), pygame.SRCALPHA)
         surface.fill(TILETYPES[self.type].color)
         pygame.draw.rect(surface, TILETYPES[self.type].border_color, surface.get_rect(), 2)
 

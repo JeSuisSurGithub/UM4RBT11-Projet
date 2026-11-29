@@ -66,6 +66,8 @@ class EnumTileAttr:
     VIDE: str
         Attribut de case vide / obstacle.
     """
+    DEPART1 = "DEPART1"
+    DEPART2 = "DEPART2"
     ARRIVEE = "ARRIVEE"
     PASSAGE = "PASSAGE"
     BONUS = "BONUS"
@@ -90,6 +92,7 @@ class EnumTileType:
     HERBE = "HERBE"
     TERRE = "TERRE"
     BOOST = "BOOST"
+    VIDE = "VIDE"
 
 class TileType:
     """Regroupe les propriétés physiques et visuelles associées à un type de terrain.
@@ -173,6 +176,14 @@ TILETYPES = {
             grip = 0.3,
             drift_grip = 0.05,
             traction = 3,
+        ),
+    EnumTileType.VIDE:
+        TileType(
+            color = (0, 0, 0),
+            border_color = (250, 250, 250),
+            grip = 1,
+            drift_grip = 1,
+            traction = 1,
         )
 }
 
@@ -183,7 +194,8 @@ TERRAIN_CHARS = {
     "I": EnumTileType.GLACE,
     "H": EnumTileType.HERBE,
     "T": EnumTileType.TERRE,
-    "V": EnumTileType.BOOST,
+    "S": EnumTileType.BOOST,
+    "V": EnumTileType.VIDE,
 }
 
 CIRCUITS = [

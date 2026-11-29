@@ -62,6 +62,7 @@ class Car:
         self.steer_agl: float = 0.0
 
         self.tiletype: EnumTileType = EnumTileType.ROUTE
+        self.last_non_void_tile_pos = (0, 0)
         self.is_drifting: bool = False
         self.color = color
         self.sprite = self.build_sprite()
@@ -186,7 +187,7 @@ class Car:
             drift_grip = TILETYPES[self.tiletype].drift_grip
             self.speed *= 1.0 - drift_grip
 
-    def apply_terrain(self, tiletype) -> None:
+    def apply_terrain(self, tiletype, tile_cr) -> None:
         """Met à jour le type de terrain actif sous la voiture.
 
         Paramètres
@@ -197,6 +198,8 @@ class Car:
         --------
         None
         """
+        if tiletype != EnumTileType.VIDE:
+            self.last_non_void_tile_pos = tile_cr
         self.tiletype = tiletype
 
     def update_position(self) -> None:
@@ -211,9 +214,9 @@ class Car:
 
         self.x += self.speed.x
         self.y += self.speed.y
-        self.keep_on_screen()
+        self.snap_back()
 
-    def keep_on_screen(self) -> None:
+    def snap_back(self) -> None:
         """Maintient la voiture dans les limites de la grille et annule sa vitesse en cas de butée.
         Retourne
         --------
@@ -223,10 +226,10 @@ class Car:
         max_x = GRID_COLS * TILE_SIZE - margin
         max_y = GRID_ROWS * TILE_SIZE - margin
 
-        if not (margin <= self.x <= max_x and margin <= self.y <= max_y):
-            self.x = max(margin, min(max_x, self.x))
-            self.y = max(margin, min(max_y, self.y))
-            self.speed = pygame.Vector2(0.0, 0.0)
+        if self.tiletype == EnumTileType.VIDE or (not (margin <= self.x <= max_x and margin <= self.y <= max_y)):
+            self.x = self.last_non_void_tile_pos[0] * TILE_SIZE + TILE_SIZE // 2
+            self.y = self.last_non_void_tile_pos[1] * TILE_SIZE + TILE_SIZE // 2
+            self.speed = pygame.Vector2(0.0)
 
     def build_sprite(self) -> pygame.Surface:
         """Crée et retourne la surface graphique représentant la voiture avant rotation.

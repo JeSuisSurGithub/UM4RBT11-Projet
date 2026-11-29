@@ -62,7 +62,7 @@ class Circuit:
         """
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
-        return self.get_tile(col, row)
+        return self.get_tile(col, row), col, row
 
     def pixel_width(self) -> int:
         """Calcule et renvoie la largeur totale du circuit en pixels
@@ -83,6 +83,3 @@ class Circuit:
             Hauteur totale en pixels
         """
         return self.rows * TILE_SIZE
-
-
-
