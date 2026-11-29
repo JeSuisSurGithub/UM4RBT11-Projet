@@ -1,18 +1,25 @@
 
 
 1. Répartition des tâches :
-- [X] Navigation et retour au menu, pause (JSS)
-- [X] Avancer/Tourner, Dynamiques 2nd ordre (accéleration), Commandes Z, Q, S, D (elane)
-- [X] Dérapage basique paramétrable traction/adhérence (elane/JSS)
-- [~] Dérapage variable par terrain (route, terre, glace, herbe, vide) (JSS/elane)
-- [ ] (Optionnel) Murs? Obstacles?
-- [~] Points de passages (checkpoints obligatoires) et Points principal de tour (elane)
-- [~] Cases Boost (Riadh)
-- [~] Joueur 1: Objets et utiliser un objet (Espace), Affichage en main et actifs (elane)
-- [X] Joueur 2: Haut, Gauche, Bas, Droite, Entrée (elane)
-- [X] Cases Départs 1 et 2 (elane)
-- [X] Sélection circuit (JSS)
-- [X] Affichage voiture (elane)
+
+- [X] Pouvoir accélérer / freiner. (elane, JSSG, Riadh)
+- [X] Pouvoir tourner. (elane, JSSG, Riadh)
+- [X] Déclenchement automatique du dérapage lorsque les conditions sont réunies. (elane, JSSG, Riadh)
+- [X] Dynamique réaliste de la voiture lorsqu’elle ne dérape pas. (elane, JSSG, Riadh)
+- [X] Dynamique réaliste de la voiture lorsqu’elle dérape. (elane, JSSG, Riadh)
+- [X] Route : traction élevée, difficile de déraper, frottements très importants en dérapage. (elane, JSSG)
+- [-] Herbe : traction moyenne, facile de déraper, frottements importants en dérapage. (elane)
+- [-] Terre : traction moyenne, très facile de déraper, frottements intermédiaires en dérapage. (Riadh)
+- [X] Glace : faible traction, difficile de ne pas déraper, presque aucun frottement en dérapage. (elane, JSSG)
+- [-] Vide : lorsque les voitures passent sur un bloc de vide, elles sont téléportées à leur dernier point de passage, avec une vitesse nulle. L’extérieur de la carte est considéré comme du vide. (JSSG)
+- [-] Points de passage. (elane)
+- [-] Lignes d’arrivée. (elane)
+- [X] Boosts. (Riadh, JSSG)
+- [-] Blocs de départ. (elane)
+- [X] Afficher le circuit. ()
+- [X] Afficher les voitures. (elane)
+- [-] Afficher les objets et les effets des objets. (Effet boost, )
+- [X] Menu de navigation. (JSSG)
 
 2. Planning :
 3. Python version : 3.14
@@ -25,7 +32,7 @@
 
 ## Installation
 
-1. Installer git et python
+## 1. Installer git et python
 ### Debian / Ubuntu (apt)
    ```sudo apt install git python3 python3-pip python3-venv```
 ### Basé sur Arch (pacman/yay)
@@ -33,18 +40,18 @@
 ### Windows
    Voir [https://www.python.org/downloads/](https://www.python.org/downloads/) et [https://git-scm.com/install/windows](https://git-scm.com/install/windows)
 
-2. Cloner le dépôt
+## 2. Cloner le dépôt
    ```git clone https://github.com/JeSuisSurGithub/UM4RBT11-Projet```
 
-3. Mettre en place l'environnement
+## 3. Mettre en place l'environnement
    ```python3 -m venv venv```
    ```source venv/bin/activate``` (Linux)
-   OU
+   OU <br>
    ```.venv\Scripts\activate.bat``` (Windows CMD)
-   OU
+   OU <br>
    ```.venv\Scripts\Activate.ps1``` (Windows PowerShell)
    ```pip install -r requirements.txt```
 
-4. Lancer
+## 4. Lancer
    ```cd src/marioo_kart```
    ```python3 main.py```
