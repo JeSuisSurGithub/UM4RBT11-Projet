@@ -94,13 +94,14 @@ class GameView:
                    ("QUITTER (échap)", None)]
         self._draw_drop_list(model, options)
 
-    def _draw_circuit(self, model: GameModel) -> None: 
-        ''' Draws the circuit selection menu.
-        Parameters:
-            model (GameModel): The game model containing the current state and circuit information.
-        Returns:
-            None
-        '''
+    def _draw_circuit(self, model: GameModel) -> None:
+        """Dessine un menu pour choisir le circuit
+
+        Parametres :
+        ------------
+        model: GameModel
+        model du jeu
+        """
         cx = WINDOW_WIDTH // 2
         title_surf = self.font.render("Choose a circuit", True, COLOR_ACCENT)
         self.screen.blit(title_surf, title_surf.get_rect(center=(cx,100)))

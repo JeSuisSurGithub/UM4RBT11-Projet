@@ -3,6 +3,7 @@ import pygame
 from constants import (
     CAR_ACCEL,
     CAR_SPEED_MAX,
+    CAR_BOOST_SPEED,
     CAR_STEERING_SPEED,
     CAR_MAX_STEERING,
     CAR_BRAKE_FORCE,
@@ -64,6 +65,7 @@ class Car:
         self.is_drifting: bool = False
         self.color = color
         self.sprite = self.build_sprite()
+        self.done_boost: bool = True
 
     def get_forward(self) -> pygame.Vector2:
         """Retourne le vecteur unitaire d'orientation (0° = haut, + = gauche)."""
@@ -89,10 +91,17 @@ class Car:
         traction = TILETYPES[self.tiletype].traction
         v_forward = self.get_forward()
 
-        self.speed += v_forward * (forward * CAR_ACCEL * traction)
+        coef = (forward * CAR_ACCEL * traction)
+        if self.tiletype == EnumTileType.BOOST:
+            coef *= CAR_BOOST_SPEED
+
+        self.speed += v_forward * coef
 
         if self.speed.length_squared() > 0:
-            self.speed.clamp_magnitude_ip(CAR_SPEED_MAX)
+            if self.tiletype == EnumTileType.BOOST:
+                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX + CAR_BOOST_SPEED)
+            else:
+                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX)
 
     def steer(self, direction: int) -> None:
         """Modifie l'angle de braquage
@@ -199,6 +208,7 @@ class Car:
         self.apply_friction()
         self.update_orientation()
         self.apply_grip()
+
         self.x += self.speed.x
         self.y += self.speed.y
         self.keep_on_screen()
