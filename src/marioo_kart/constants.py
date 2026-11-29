@@ -1,5 +1,6 @@
 WINDOW_WIDTH = 1024
 WINDOW_HEIGHT = 768
+WINDOW_CX = WINDOW_WIDTH // 2
 FPS = 60
 
 TILE_SIZE = 64
@@ -7,15 +8,28 @@ GRID_COLS = 16
 GRID_ROWS = 12
 
 CAR_ACCEL = 0.1
-CAR_SPEED_MAX = 9
 CAR_BOOST_SPEED = 3
-CAR_SPEED_DECAY = 0.1
-CAR_ANGULAR_ACCEL = 0.1
-CAR_ANGULAR_DECAY = 0.5
-CAR_BRAKE = 0.4
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
-OVERDRIFT_WEIGHT = 0.2
+
+CAR_SPEED_MAX = CAR_ACCEL*100
+CAR_BOOST_SPEED = 3
+
+CAR_MAX_STEERING = 20     # max de comment ça tourne 
+CAR_STEERING_SPEED = 2    # vitesse de comment ça tourne
+CAR_WHEELBASE = 40        # longueur entre l'anavant et l'arreiere 
+
+PLAYER_COLORS = [(255, 0, 0), (45, 87, 36)]   # rouge -> 1 et vertt -> 2 c'est parce que pygame fait automatiquement une voiture rouge et pk pas en faire une d'une autre couleur
+
+CAR_BRAKE_FORCE = 0.1      # force de freinage
+CAR_AIR_FRICTION = 0.015   # frottements de l'air
+DRIFT_GRIP_RATIO = 0.2     # ça grippe moins quand on glisse
+
+COLOR_BG = (15, 15, 25)
+COLOR_TEXT = (240, 240, 240)
+COLOR_ACCENT = (255, 200, 0)
+COLOR_PANEL = (30, 30, 50)
+COLOR_PANEL_BORDER = (60, 60, 100)
 
 class GameState:
     """Définit les différents états possibles du jeu
@@ -28,62 +42,189 @@ class GameState:
         Etat pour choisir le circuit
     RACING: str
         État correspondant à la course en cours
+    PAUSED: str
+        Etat de pause dans le jeu
     """
     MENU = "menu"
     CIRCUIT = "circuit"
     RACING = "racing"
+    PAUSE = "pause"
 
+class EnumTileAttr:
+    """Définit les différents types d'attributs spéciaux d'une tuile.
 
-COLOR_BG = (15, 15, 25)
-COLOR_TEXT = (240, 240, 240)
-COLOR_ACCENT = (255, 200, 0)
-COLOR_PANEL = (30, 30, 50)
-COLOR_PANEL_BORDER = (60, 60, 100)
-
-class TileType:
-    ROAD = "ROUTE"
-    GLASS = "GLACE"
-    EARTH = "TERRE"
+    Attributs
+    ---------
+    ARRIVEE: str
+        Attribut de ligne d'arrivée.
+    PASSAGE: str
+        Attribut de point de passage / checkpoint.
+    BONUS: str
+        Attribut de case bonus.
+    BOOST: str
+        Attribut de case boost.
+    VIDE: str
+        Attribut de case vide / obstacle.
+    """
+    ARRIVEE = "ARRIVEE"
+    PASSAGE = "PASSAGE"
+    BONUS = "BONUS"
+    VIDE = "VIDE"
     BOOST = "BOOST"
 
 
 BOOST_TILE_POSITIONS = ((4, 3), (8, 6), (12, 9))
+class EnumTileType:
+    """Définit les différents types de terrain d'une tuile.
 
-class Terrain:
-    def __init__(self, color, traction, lat_grip, drift_threshold):
+    Attributs
+    ---------
+    ROUTE: str
+        Terrain de route standard.
+    GLACE: str
+        Terrain glacé à faible adhérence.
+    HERBE: str
+        Terrain d'herbe ralentissant la voiture.
+    """
+    ROUTE = "ROUTE"
+    GLACE = "GLACE"
+    HERBE = "HERBE"
+    TERRE = "TERRE"
+    BOOST = "BOOST"
+
+class TileType:
+    """Regroupe les propriétés physiques et visuelles associées à un type de terrain.
+
+    Attributs
+    ---------
+    color: tuple[int, int, int]
+        Couleur RGB de remplissage de la tuile.
+    border_color: tuple[int, int, int]
+        Couleur RGB de la bordure de la tuile.
+    grip: float
+        Adhérence latérale maximale de la voiture sur ce terrain.
+    drift_grip: float
+        Friction appliquée pendant un dérapage sur ce terrain.
+    traction: float
+        Coefficient multiplicateur d'accélération et de freinage sur ce terrain.
+    """
+    def __init__(self, color, border_color, grip, drift_grip, traction):
+        """Initialise les paramètres physiques et d'affichage d'un type de terrain.
+
+        Paramètres
+        ----------
+        color: tuple[int, int, int]
+            Couleur RGB de remplissage de la tuile.
+        border_color: tuple[int, int, int]
+            Couleur RGB de la bordure de la tuile.
+        grip: float
+            Adhérence latérale maximale sur ce terrain.
+        drift_grip: float
+            Friction de glisse pendant un dérapage.
+        traction: float
+            Coefficient de traction pour l'accélération et le freinage.
+
+        Retourne
+        --------
+        None
+        """
         self.color = color
+        self.border_color = border_color
+        self.grip = grip
+        self.drift_grip = drift_grip
         self.traction = traction
-        self.lat_grip = lat_grip
-        self.drift_threshold = drift_threshold
 
-TERRAINS = {
-    "ROUTE":
-        Terrain(
-            color = (127, 127, 127),
-            traction = 2,
-            lat_grip = 0.3,
-            drift_threshold = 2.2,
+TILETYPES = {
+    EnumTileType.ROUTE:
+        TileType(
+            color = (80, 80, 90),
+            border_color = (60, 60, 70),
+            grip = 0.1,
+            drift_grip = 0.05,
+            traction = 2.0,
         ),
-    "GLACE":
-        Terrain(
-            color = (0, 0, 255),
+    EnumTileType.GLACE:
+        TileType(
+            color = (78, 222, 212),
+            border_color = (60, 60, 70),
+            grip = 0.012,
+            drift_grip = 0.001,
+            traction = 0.3,
+        ),
+    EnumTileType.HERBE:
+        TileType(
+            color = (34, 139, 34),
+            border_color = (79, 214, 79),
+            grip = 0.009,
+            drift_grip = 0.05,
             traction = 0.5,
-            lat_grip = 0.03,
-            drift_threshold=0.22
         ),
-    "TERRE":
+    EnumTileType.TERRE:
         Terrain(
             color = (20, 200, 20),
-            traction = 1.1,
+            border_color = (10, 150, 10),
             lat_grip = 0.1,
-            drift_threshold= 1.2
+            drift_grip = 1.2
+            traction = 1.1,
         ),
-    "BOOST":
+    EnumTileType.BOOST:
         Terrain(
             color = (255, 170, 0),
-            traction = 2,
             lat_grip = 0.3,
-            drift_threshold = 2.2,
+            drift_grip = 2.2,
+            traction = 2,
         )
-    
 }
+
+TOURS = 1
+
+TERRAIN_CHARS = {
+    "R": EnumTileType.ROUTE,
+    "I": EnumTileType.GLACE,
+    "H": EnumTileType.HERBE,
+}
+
+CIRCUITS = [
+    ("Circuit 1", [
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRR12RRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRCRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "LLLLLLLLLLLLLLLL",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRVRRRRCRRRRR",
+        "RRRRRBBRRRRRRRRR",
+    ]),
+    ("Circuit 2", [
+        "RRRRRRRRRLRRRRRR",
+        "RRRRRRRRVRRRRRRR",
+        "RRRRRCRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+        "HHHHHHHHHHHHHHHH",
+        "HHHHHHHHCHHHHHHH",
+        "HHHHHHHHHHHHHHHH",
+        "HHHHHHHHHHHHHHHH",
+        "RRRRRBRRRRRCRRRR",
+        "RR12RRRRRRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+    ]),
+    ("Circuit 3", [
+        "RBRRRRRRRLRRRRRR",
+        "RRVRCRRRRRRRRRRR",
+        "RRIIIIIIIIIIIIRR",
+        "RRIIIIIIIIIIIIRR",
+        "RRIIIIRRRRIIIIRR",
+        "RRIIIIRRRRIIIIRR",
+        "RRIIIIRRRCIIIIRR",
+        "RRIIIIIIIIIIIIRR",
+        "RRIIIIIIIIIIIIRR",
+        "RRRRRRRRRRRRRRRR",
+        "RRRRRR12RRRRRRRR",
+        "RRRRRRRRRRRRRRRR",
+]),
+]
