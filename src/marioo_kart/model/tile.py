@@ -1,5 +1,5 @@
 import pygame
-from constants import TILE_SIZE, TILETYPES, EnumTileAttr
+from constants import TILE_SIZE, TILETYPES, EnumTileType, EnumTileAttr
 
 class TileAttr:
     """Élément logique optionnel porté par une tuile (arrivée, checkpoint, bonus, vide).
@@ -57,6 +57,7 @@ TILEATTRS = {
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BONUS, label="B"),
     "V": lambda: TileAttr(kind=EnumTileAttr.VIDE, label=""),
+    "Boost": lambda: TileAttr(kind=EnumTileAttr.BOOST, label=">>"),
 }
 
 class BaseTile:
