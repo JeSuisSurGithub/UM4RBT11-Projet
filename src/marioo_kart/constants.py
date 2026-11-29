@@ -7,8 +7,8 @@ TILE_SIZE = 64
 GRID_COLS = 16
 GRID_ROWS = 12
 
-CAR_ACCEL = 0.2
-CAR_BOOST_SPEED = 2
+CAR_ACCEL = 0.1
+CAR_BOOST_SPEED = 2.5
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
@@ -151,7 +151,7 @@ TILETYPES = {
             border_color = (60, 60, 70),
             grip = 0.012,
             drift_grip = 0.001,
-            traction = 0.3,
+            traction = 0.5,
         ),
     EnumTileType.HERBE:
         TileType(
@@ -159,7 +159,7 @@ TILETYPES = {
             border_color = (79, 214, 79),
             grip = 0.009,
             drift_grip = 0.05,
-            traction = 0.5,
+            traction = 0.8,
         ),
     EnumTileType.TERRE:
         TileType(
@@ -194,12 +194,12 @@ CIRCUITS = [
         "TTTTTTTTTTTTTTTT",
         "TLRRCRRRRRRRRRCT",
         "TRRRRRRRRRRRRRRT",
-        "TR>1H2HHHHHHH>RT",
-        "TR>H>>>>>>>>H>RT",
-        "TR>H>VVVVVV>H>RT",
-        "TR>H>VVVVVV>H>RT",
-        "TR>H>>>>>>>>H>RT",
-        "TR>HHHHHHHHHH>RT",
+        "TR>1H2>>>>>>>RRT",
+        "TRRHHHHHHHHHHRRT",
+        "TR^HHVVVVVVHH^RT",
+        "TR^HHVVVVVVHH^RT",
+        "TR^HHHHHHHHHH^RT",
+        "TRRR<<<<<<<<RRRT",
         "TRRRRRRRRRRRRRRT",
         "TCRRRRRRRRRRRRCT",
         "TTTTTTTTTTTTTTTT",
