@@ -68,7 +68,7 @@ class Car:
 
         self.tiletype: EnumTileType = EnumTileType.ROUTE
         self.tileattr: EnumTileAttr = None
-        self.last_non_void_tile_pos = (0, 0)
+        self.last_non_void_tile_pos = (start_col, start_row)
         self.is_drifting: bool = False
         self.color = color
         self.sprite = self.build_sprite()

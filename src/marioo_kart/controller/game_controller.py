@@ -100,6 +100,10 @@ class GameController:
             elif key == pygame.K_ESCAPE:
                 self.model.state = GameState.CIRCUIT
 
+        elif state == GameState.END:
+            if key == pygame.K_ESCAPE:
+                self.model.state = GameState.MENU
+
 
     def handle_menu_key(self, key: int) -> None:
         """Gère les entrées clavier lorsque le jeu se trouve dans le menu principal.

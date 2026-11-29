@@ -49,6 +49,9 @@ class GameView:
 
         elif model.state == GameState.PAUSE:
             self._draw_pause(model)
+
+        elif model.state == GameState.END:
+            self._draw_race_info(model)
         pygame.display.flip()
 
     def _draw_drop_list(self, model: GameModel, options: list, highlight: int = -1):
@@ -131,6 +134,11 @@ class GameView:
             surf, rect = car.get_rotated_sprite()
             self.screen.blit(surf, rect)
 
+        for i in range(len(model.cars)):
+            label = f"J{i + 1} : {len(model.passed[i])}/{len(model.pointpassage)} CKS {model.laps[i]}/{LAPS} LAPS"
+            text = self.font.render(label, True, PLAYER_COLORS[i])
+            self.screen.blit(text, (10, 10 + i * 30))
+
     def _draw_pause(self, model: GameModel):
         """Dessine l'écran de pause superposé à la scène de course actuelle
 
@@ -159,10 +167,6 @@ class GameView:
         self._draw_drop_list(model, options)
 
     def _draw_race_info(self, model: GameModel) -> None:
-        for i in range(len(model.cars)):
-            label = f"J{i + 1} : {model.laps[i]}/{LAPS} LAPS"
-            text = self.font.render(label, True, PLAYER_COLORS[i])
-            self.screen.blit(text, (10, 10 + i * 30))
         if model.winner is not None:
             banner = self.font.render(f"Joueur {model.winner + 1} VICTOIRE ! (Échap : retour au menu)",
                                         True, COLOR_ACCENT)

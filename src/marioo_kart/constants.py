@@ -43,11 +43,14 @@ class GameState:
         État correspondant à la course en cours
     PAUSED: str
         Etat de pause dans le jeu
+    END: str
+        Etat quand un des deux joueurs a gagné
     """
     MENU = "menu"
     CIRCUIT = "circuit"
     RACING = "racing"
     PAUSE = "pause"
+    END = "end"
 
 class EnumTileAttr:
     """Définit les différents types d'attributs spéciaux d'une tuile (pour les blocs).
@@ -176,7 +179,7 @@ TILETYPES = {
         )
 }
 
-LAPS = 1
+LAPS = 2
 
 TERRAIN_CHARS = {
     "R": EnumTileType.ROUTE,
