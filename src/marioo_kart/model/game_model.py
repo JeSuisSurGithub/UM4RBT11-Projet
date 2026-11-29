@@ -1,6 +1,6 @@
 import pygame
 from constants import (GameState,
-    GRID_ROWS, GRID_COLS, TILE_SIZE, EnumTileType, TOURS,
+    GRID_ROWS, GRID_COLS, TILE_SIZE, EnumTileType, LAPS,
     TILETYPES, CIRCUITS, TERRAIN_CHARS, PLAYER_COLORS, EnumTileAttr)
 from model.car import Car
 from model.circuit import Circuit
