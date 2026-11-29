@@ -8,7 +8,6 @@
 - [ ] (Optionnel) Murs? Obstacles?
 - [~] Points de passages (checkpoints obligatoires) et Points principal de tour (elane)
 - [~] Cases Boost (Riadh)
-- [ ] Blocs objets
 - [~] Joueur 1: Objets et utiliser un objet (Espace), Affichage en main et actifs (elane)
 - [X] Joueur 2: Haut, Gauche, Bas, Droite, Entrée (elane)
 - [X] Cases Départs 1 et 2 (elane)

@@ -8,7 +8,6 @@ from model.game_model import GameModel
 from view.game_view import GameView
 from controller.input_handler import InputHandler
 
-
 class GameController:
     """
     Contrôleur principal du jeu.

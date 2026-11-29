@@ -62,7 +62,7 @@ class GameModel:
             None
         '''
         self.selected_circuit = (self.selected_circuit + 1) % len(CIRCUITS)
- 
+
     def select_previous_circuit(self) -> None:
         '''Selects the previous circuit in the menu, wrapping around if necessary.
         Returns:
@@ -72,10 +72,6 @@ class GameModel:
 
     def build_grid(self, layout: list, name: str) -> tuple[list[list[BaseTile]], dict[str, tuple[int, int]]]:
         """Construit la grille de BaseTile à partir d'une matrice de caractères.
-
-        - 'R', 'I', 'H' définissent le terrain (route, glace, herbe).
-        - 'L', 'C', 'B', 'V' ajoutent un TileAttr posé sur une tuile (par défaut ROUTE).
-        - '1' et '2' enregistrent les positions de départ sur une tuile ROUTE.
 
         Paramètres
         ----------
@@ -139,7 +135,7 @@ class GameModel:
 
             tile, col, row = self.circuit.get_tile_at_pixel(car.x, car.y)
             if tile is not None:
-                car.apply_terrain(tile.type, (col, row), tile.attr)
+                car.apply_tile(tile.type, (col, row), tile.attr)
             car.update_position()
         self.update_laps()
 

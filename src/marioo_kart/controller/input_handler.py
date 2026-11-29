@@ -16,30 +16,29 @@ PLAYER2_MAPPING = {
     pygame.K_RETURN: "use_item",
 }
 
-
 class InputHandler:
-    '''Class responsible for handling user input in the game.
-    Attributes:
-        mappings (list): One dictionary per player (index 0 = player 1, index 1 = player 2),
-            each mapping pygame key constants to action strings.
+    '''Classe responsable de la gestion des entrées utilisateur dans le jeu.
+    Attributs :
+        mappings (list) : Un dictionnaire par joueur (index 0 = joueur 1, index 1 = joueur 2),
+            chacun associant des constantes de touches pygame à des chaînes d'action.
 
-    Methods:
-        get_inputs(player) -> dict: Returns a dictionary of actions and their corresponding boolean states
-            for the given player, based on the current key presses.'''
+    Méthodes :
+        get_inputs(player) -> dict : Retourne un dictionnaire d'actions et de leurs états booléens correspondants
+            pour le joueur donné, en fonction des touches actuellement pressées.'''
 
 
     def __init__(self):
-        '''Initializes the InputHandler with predefined key mappings for two players.
-        Returns:
-            None   '''
+        '''Initialise l'InputHandler avec des associations de touches prédéfinies pour deux joueurs.
+        Retourne :
+            None'''
         self.mappings = [PLAYER1_MAPPING, PLAYER2_MAPPING]
 
     def get_inputs(self, player: int) -> dict:
-        '''Returns a dictionary of actions and their corresponding boolean states for the given player, based on the current key presses.
-        Parameters:
-            player (int): The index of the player (0 for player 1, 1 for player 2).
-        Returns:
-            dict: A dictionary where keys are action strings and values are booleans indicating whether the action is currently active (True) or not (False).
+        '''Retourne un dictionnaire d'actions et de leurs états booléens correspondants pour le joueur donné, en fonction des touches actuellement pressées.
+        Paramètres :
+            player (int) : L'index du joueur (0 pour le joueur 1, 1 pour le joueur 2).
+        Retourne :
+            dict : Un dictionnaire où les clés sont des chaînes d'action et les valeurs sont des booléens indiquant si l'action est actuellement active (True) ou non (False).
         '''
         mapping = self.mappings[player]
         keys = pygame.key.get_pressed()
