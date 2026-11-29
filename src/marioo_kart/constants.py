@@ -12,6 +12,7 @@ CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
 CAR_SPEED_MAX = CAR_ACCEL*100
+CAR_BOOST_SPEED = 3
 
 CAR_MAX_STEERING = 20     # max de comment ça tourne 
 CAR_STEERING_SPEED = 2    # vitesse de comment ça tourne
@@ -59,6 +60,8 @@ class EnumTileAttr:
         Attribut de point de passage / checkpoint.
     BONUS: str
         Attribut de case bonus.
+    BOOST: str
+        Attribut de case boost.
     VIDE: str
         Attribut de case vide / obstacle.
     """
@@ -66,6 +69,7 @@ class EnumTileAttr:
     PASSAGE = "PASSAGE"
     BONUS = "BONUS"
     VIDE = "VIDE"
+    BOOST = "BOOST"
 
 
 class EnumTileType:

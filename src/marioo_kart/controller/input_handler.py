@@ -2,7 +2,7 @@ import pygame
 
 PLAYER1_MAPPING = {
     pygame.K_z:      "accelerate",
-    pygame.K_w:      "accelerate",
+    pygame.K_w:      "decelerate",
     pygame.K_s:      "brake",
     pygame.K_q:      "left",
     pygame.K_a:      "left",
