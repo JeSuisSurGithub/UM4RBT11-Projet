@@ -98,12 +98,6 @@ class Car:
 
         self.speed += v_forward * coef
 
-        if self.speed.length_squared() > 0:
-            if self.tiletype == EnumTileType.BOOST:
-                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX + CAR_BOOST_SPEED)
-            else:
-                self.speed.clamp_magnitude_ip(CAR_SPEED_MAX)
-
     def steer(self, direction: int) -> None:
         """Modifie l'angle de braquage
 
