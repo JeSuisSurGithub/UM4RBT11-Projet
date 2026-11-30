@@ -234,4 +234,19 @@ CIRCUITS = [
         ">>>>>>>>>>>>>>>>",
         ">>>>>>>>>>>>>>>>",
     ]),
+
+    ("case", [
+        "TTRRRHVVVVHRRRTT",
+        "TCRRRHHVVHHRRRCT",
+        "RRHR>RHHHHR>RHRR",
+        "RRHHRRRRRRRRHHRR",
+        "RRHHRRRRCRRRHHRR",
+        "^^HHHHVVVVHHHH^^",
+        "^^HHHHVVVVHHHH^^",
+        "^^HHRRRRCRRRHH^^",
+        "RRHHRRRRRRRRHHRR",
+        "RRHRRRHHHHR<RHRR",
+        "RRLRRHHVVHHRRRCT",
+        "12LRRHVVVVHRRRTT",
+    ])
 ]
