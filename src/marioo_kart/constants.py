@@ -143,9 +143,9 @@ TILETYPES = {
         TileType(
             color = (80, 80, 90),
             border_color = (60, 60, 70),
-            grip = 0.1,
+            grip = 0.095,
             drift_grip = 0.05,
-            traction = 2.0,
+            traction = 2.25,
         ),
     EnumTileType.GLACE:
         TileType(
@@ -194,17 +194,16 @@ TERRAIN_CHARS = {
 CIRCUITS = [
     ("Aspirateur", [
         "TTTTTTTTTTTTTTTT",
-        "TLRRCRRRRRRRRRCT",
-        "TRRRRRRRRRRRRRRT",
-        "TR>1H2>>>>>>>RRT",
+        "TLRRRRRRRRRRRRRT",
+        "TRRRRCRR>>RRRCRT",
+        "TR>1H2RRRRRRRRRT",
         "TRRHHHHHHHHHHRRT",
         "TR^HHVVVVVVHH^RT",
         "TR^HHVVVVVVHH^RT",
         "TR^HHHHHHHHHH^RT",
-        "TRRR<<<<<<<<RRRT",
-        "TRCRRRRRRRRRRCRT",
         "TRRRRRRRRRRRRRRT",
-        "TCRRRRRRRRRRRRCT",
+        "TRCRRR<<<<RRRCRT",
+        "TRRRRRRRRRRRRRRT",
         "TTTTTTTTTTTTTTTT",
     ]),
     ("GlaglaWorld", [
@@ -242,12 +241,13 @@ CIRCUITS = [
         "RRHR>RHHHHR>RHRR",
         "RRHHRRRRRRRRHHRR",
         "RRHHRRRRCRRRHHRR",
+        "^RHHHHVVVVHHHHR^",
         "^^HHHHVVVVHHHH^^",
-        "^^HHHHVVVVHHHH^^",
-        "^^HHRRRRCRRRHH^^",
+        "^RHHRRRRCRRRHHR^",
         "RRHHRRRRRRRRHHRR",
         "RRHRRRHHHHR<RHRR",
         "RRLRRHHVVHHRRRCT",
         "12LRRHVVVVHRRRTT",
     ])
+
 ]
