@@ -202,6 +202,7 @@ CIRCUITS = [
         "TR^HHVVVVVVHH^RT",
         "TR^HHHHHHHHHH^RT",
         "TRRR<<<<<<<<RRRT",
+        "TRCRRRRRRRRRRCRT",
         "TRRRRRRRRRRRRRRT",
         "TCRRRRRRRRRRRRCT",
         "TTTTTTTTTTTTTTTT",
