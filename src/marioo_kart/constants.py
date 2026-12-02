@@ -145,7 +145,7 @@ TILETYPES = {
             border_color = (60, 60, 70),
             grip = 0.095,
             drift_grip = 0.05,
-            traction = 2.25,
+            traction = 2,
         ),
     EnumTileType.GLACE:
         TileType(
@@ -248,6 +248,21 @@ CIRCUITS = [
         "RRHRRRHHHHRBRHRR",
         "RRLRRHHVVHHRRRCT",
         "12LRRHVVVVHRRRTT",
+    ]),
+
+    ("frozen", [
+        "IIIIIIIIIIIIIIII",
+        "IRRRRRRIRRRRRRRI",
+        "IRCRRBRRRBRRRCRI",
+        "IRRIRRRIIIIIIRRI",
+        "IRRIIRRRIIIIIRRI",
+        "IRRIIIRRRIIIIRBI",  
+        "IRRIIIIRCIIIIBBI",
+        "IRRIIIIRRRIIIRBI",
+        "IRRIIIIIRRRIIRRI",
+        "ILLIIIIIIRRRIRRI",
+        "IRRRRRRRRRRRRRRI",
+        "I12IIIIIIIIIIIII"
     ])
 
 ]
