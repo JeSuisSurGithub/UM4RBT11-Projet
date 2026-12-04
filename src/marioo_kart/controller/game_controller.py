@@ -12,8 +12,8 @@ class GameController:
     """
     Contrôleur principal du jeu.
 
-    Attributs
-    --------
+    Attributs:
+    ---------
     screen: pygame.Surface
         Surface d'affichage de la fenêtre du jeu
     clock: pygame.time.Clock
@@ -77,10 +77,13 @@ class GameController:
     def handle_keydown(self, key: int) -> None:
         """Traite l'appui sur une touche spécifique en fonction de l'état actuel du jeu.
 
-        Paramètres
-        --------
+        Paramètres:
+        -----------
         key: int
             Constante de la touche Pygame enfoncée.
+        Retourne:
+        ---------
+        None
         """
         state = self.model.state
 
@@ -109,7 +112,7 @@ class GameController:
         """Gère les entrées clavier lorsque le jeu se trouve dans le menu principal.
 
         Paramètres
-        --------
+        ----------
         key: int
             Constante de la touche Pygame enfoncée.
         """
@@ -122,9 +125,13 @@ class GameController:
         """Gère les entrées clavier lorsque le jeu se trouve dans le menu principal.
 
         Paramètres
-        --------
+        ----------
         key: int
             Constante de la touche Pygame enfoncée.
+        
+        Retourne:
+        ---------
+        None
         """
         if key == pygame.K_DOWN:
             self.model.select_next_circuit()
@@ -155,11 +162,11 @@ class GameController:
         """Applique les commandes du joueur (accélération, freinage) à l'objet voiture.
 
         Paramètres
-        --------
+        ----------
         car:
             L'objet voiture contrôlé.
         player_input: dict
-            Dictionnaire des états des commandes du joueur.
+            Dictionnaire des états des commandes du joueur (voir input_handler.py).
         """
         if player_input['accelerate']:
             car.accelerate(forward=1)

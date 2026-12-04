@@ -1,11 +1,11 @@
 import pygame
 from constants import (GameState,
     GRID_ROWS, GRID_COLS, TILE_SIZE, LAPS,
-    TILETYPES, CIRCUITS, TERRAIN_CHARS, PLAYER_COLORS,
+    CIRCUITS, TERRAIN_CHARS, PLAYER_COLORS,
     EnumTileType, EnumTileAttr)
 from model.car import Car
 from model.circuit import Circuit
-from model.tile import BaseTile, TileAttr, TILEATTRS
+from model.tile import BaseTile, TILEATTRS
 
 
 class GameModel:
@@ -45,8 +45,14 @@ class GameModel:
         self.on_finish: list[bool] = []
 
     def load_circuit(self) -> None:
-        """Charge le circuit choisi, place les voitures et réinitialise l'état de la course."""
+        """Charge le circuit choisi, place les voitures et réinitialise l'état de la course.
 
+           Retourne: 
+           ---------
+               None
+           """
+
+        
         name, layout = CIRCUITS[self.selected_circuit]
         grid, starts = self.build_grid(layout, name)
         self.circuit = Circuit(grid=grid)
@@ -58,21 +64,23 @@ class GameModel:
         self.winner = None
 
     def select_next_circuit(self) -> None:
-        '''Selects the next circuit in the menu, wrapping around if necessary.
-        Returns:
+        '''Selectionne le prochain circuit dans le menu en utilisant la touche suivante (flèche en bas).
+        Retourne:
+        ---------
             None
         '''
         self.selected_circuit = (self.selected_circuit + 1) % len(CIRCUITS)
 
     def select_previous_circuit(self) -> None:
-        '''Selects the previous circuit in the menu, wrapping around if necessary.
-        Returns:
+        '''Selectionne le circuit précédent dans le menu, en l'entourant si nécessaire.
+        Retourne:
+        ---------
             None
         '''
         self.selected_circuit = (self.selected_circuit - 1) % len(CIRCUITS)
 
     def build_grid(self, layout: list, name: str) -> tuple[list[list[BaseTile]], dict[str, tuple[int, int]]]:
-        """Construit la grille de BaseTile à partir d'une matrice de caractères.
+        """Construit la grille de BaseTile à partir d'une matrice de caractères (voir constants.py).
 
         Paramètres
         ----------
@@ -81,8 +89,8 @@ class GameModel:
         name: str
             Nom du circuit utilisé dans les messages d'erreur.
 
-        Retourne
-        --------
+        Retourne:
+        ---------
         tuple[list[list[BaseTile]], dict[str, tuple[int, int]]]
             Grille bidimensionnelle de BaseTile et dictionnaire des positions de départ ('1' et '2').
         """
@@ -122,12 +130,22 @@ class GameModel:
         ----------
         starts: dict[str, tuple[int, int]]
             Coordonnées de grille (col, row) pour '1' et '2'.
+
+        Retourne:
+        ---------
+        None
         """
         self.cars = [Car(*starts["1"], PLAYER_COLORS[0]),
                      Car(*starts["2"], PLAYER_COLORS[1])]
 
     def update(self) -> None:
-        """Met à jour le terrain actif, la physique des voitures et le comptage des LAPS."""
+        """Met à jour le terrain actif, la physique des voitures et le comptage des LAPS.
+           
+           Retourne:
+           ---------
+           None
+        """
+
         if self.state != GameState.RACING or self.circuit is None:
             return
         if self.winner is not None:
@@ -170,7 +188,11 @@ class GameModel:
         return groups
 
     def update_laps(self) -> None:
-        """Valide les points de passage, incrémente les LAPS sur la ligne d'arrivée et détecte le vainqueur."""
+        """Valide les points de passage, incrémente les LAPS sur la ligne d'arrivée et détecte le vainqueur.
+           Retourne:
+           ---------
+           None
+        """
         for i, car in enumerate(self.cars):
             tile, _, _ = self.circuit.get_tile_at_pixel(car.x, car.y)
             cell = (int(car.x // TILE_SIZE), int(car.y // TILE_SIZE))

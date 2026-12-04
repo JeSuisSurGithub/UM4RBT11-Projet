@@ -127,8 +127,12 @@ class Car:
             self.steer_agl += direction * CAR_STEERING_SPEED
         elif abs(self.steer_agl) <= CAR_STEERING_SPEED:
             self.steer_agl = 0.0
-        else:
-            self.steer_agl -= math.copysign(CAR_STEERING_SPEED, self.steer_agl)
+
+        else:   # Modification de l'angle de braquage selon le sens de la rotation
+            if self.steer_agl > 0:
+                self.steer_agl -= CAR_STEERING_SPEED
+            else:
+                self.steer_agl += CAR_STEERING_SPEED
 
         self.steer_agl = max(-CAR_MAX_STEERING, min(CAR_MAX_STEERING, self.steer_agl))
 
@@ -263,7 +267,8 @@ class Car:
         """Retourne le sprite pivoté selon l'angle courant et son rectangle centré sur la voiture.
         Retourne
         --------
-        None
+        Tuple[pygame.Surface, pygame.Rect]
+            Sprite pivoté et rectangle centré sur la position de la voiture.
         """
         rotated = pygame.transform.rotate(self.sprite, self.angle)
 

@@ -54,8 +54,6 @@ TILEATTRS = {
     "L": lambda: TileAttr(kind=EnumTileAttr.ARRIVEE, label="L"),
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="B"),
-    #"^": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="^"),
-    #"<": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="<"),
 }
 
 class BaseTile:
@@ -95,7 +93,6 @@ class BaseTile:
         self.row = row
         self.type : EnumTileType | None
         self.attr: TileAttr = attr
-        # self.block = None
         self.sprite: pygame.Surface | None = None
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:

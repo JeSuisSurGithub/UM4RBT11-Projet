@@ -1,5 +1,6 @@
 import pygame
 
+#Dictioonnaire de mappage des touches pour le joueur 1
 PLAYER1_MAPPING = {
     pygame.K_z:      "accelerate",
     pygame.K_s:      "brake",
@@ -8,6 +9,7 @@ PLAYER1_MAPPING = {
     pygame.K_SPACE:  "use_item",
 }
 
+#Dictioonnaire de mappage des touches pour le joueur 2
 PLAYER2_MAPPING = {
     pygame.K_UP:     "accelerate",
     pygame.K_DOWN:   "brake",
