@@ -14,9 +14,9 @@ CAR_HEIGHT = 50
 
 CAR_SPEED_MAX = CAR_ACCEL*100
 
-CAR_MAX_STEERING = 20     # max de comment ça tourne 
+CAR_MAX_STEERING = 20     # max de comment ça tourne
 CAR_STEERING_SPEED = 2    # vitesse de comment ça tourne
-CAR_WHEELBASE = 40        # longueur entre l'anavant et l'arreiere 
+CAR_WHEELBASE = 40        # longueur entre l'anavant et l'arreiere
 
 PLAYER_COLORS = [(255, 0, 0), (45, 87, 36)]   # rouge -> 1 et vertt -> 2 c'est parce que pygame fait automatiquement une voiture rouge et pk pas en faire une d'une autre couleur
 
@@ -66,8 +66,6 @@ class EnumTileAttr:
         Attribut de case bonus.
     BOOST: str
         Attribut de case boost.
-    VIDE: str
-        Attribut de case vide / obstacle.
     """
     DEPART1 = "DEPART1"
     DEPART2 = "DEPART2"
@@ -88,6 +86,8 @@ class EnumTileType:
         Terrain glacé à faible adhérence.
     HERBE: str
         Terrain d'herbe ralentissant la voiture.
+    VIDE: str
+        Terrain de case vide / obstacle.
     """
     ROUTE = "ROUTE"
     GLACE = "GLACE"
