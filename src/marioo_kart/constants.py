@@ -9,7 +9,7 @@ GRID_ROWS = 12
 
 CAR_ACCEL = 0.1
 
-CAR_BOOST_SPEED = 2
+CAR_BOOST_SPEED = 1.5
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 
@@ -220,20 +220,20 @@ CIRCUITS = [
         "VRRRRRRRRRRRRRRV",
         "VRRRRRRRRRRRRRRV",
     ]),
-    ("Debug", [
-        "RRRRRRRRRRRRRRRR",
-        "RRRRRRR12RRRRRRR",
-        "IIIIIIIIIIIIIIII",
-        "IIIIIIIIIIIIIIII",
-        "HHHHHHHHHHHHHHHH",
-        "HHHHHHHLLHHHHHHH",
-        "TTTTTTTTTTTTTTTT",
-        "TTTTTTTTTTTTTTTT",
-        "VVCCCCCCCCCCCCVV",
-        "VVCCCCCCCCCCCCVV",
-        ">>>>>>>>>>>>>>>>",
-        ">>>>>>>>>>>>>>>>",
-    ]),
+    # ("Debug", [
+    #     "RRRRRRRRRRRRRRRR",
+    #     "RRRRRRR12RRRRRRR",
+    #     "IIIIIIIIIIIIIIII",
+    #     "IIIIIIIIIIIIIIII",
+    #     "HHHHHHHHHHHHHHHH",
+    #     "HHHHHHHLLHHHHHHH",
+    #     "TTTTTTTTTTTTTTTT",
+    #     "TTTTTTTTTTTTTTTT",
+    #     "VVCCCCCCCCCCCCVV",
+    #     "VVCCCCCCCCCCCCVV",
+    #     ">>>>>>>>>>>>>>>>",
+    #     ">>>>>>>>>>>>>>>>",
+    # ]),
 
     ("case", [
         "TTRRRHVVVVHRRRTT",
