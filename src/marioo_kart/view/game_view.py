@@ -1,6 +1,8 @@
+from tkinter import font
+
 import pygame
 from constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, CIRCUITS, PLAYER_COLORS, LAPS,
+    FPS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, CIRCUITS, PLAYER_COLORS, LAPS,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER, FONT_NAME,
     GameState
 )
@@ -38,6 +40,7 @@ class GameView:
             Modèle contenant l'état actuel du jeu
         """
         self.screen.fill(COLOR_BG)
+        #pygame.display.set_caption(f"Jeu de course 2D - {model.state.capitalize()}")
         if model.state == GameState.MENU:
             self._draw_menu(model)
 
@@ -139,6 +142,8 @@ class GameView:
             text = self.font.render(label, True, PLAYER_COLORS[i])
             self.screen.blit(text, (10, 10 + i * 30))
 
+        
+
     def _draw_pause(self, model: GameModel):
         """Dessine l'écran de pause superposé à la scène de course actuelle
 
@@ -173,3 +178,4 @@ class GameView:
             self.screen.blit(banner, banner.get_rect(
                 center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
 
+    

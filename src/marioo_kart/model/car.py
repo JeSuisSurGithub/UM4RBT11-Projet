@@ -128,7 +128,10 @@ class Car:
         elif abs(self.steer_agl) <= CAR_STEERING_SPEED:
             self.steer_agl = 0.0
         else:
-            self.steer_agl -= math.copysign(CAR_STEERING_SPEED, self.steer_agl)
+            if self.steer_agl > 0:
+                self.steer_agl -= CAR_STEERING_SPEED
+            else:
+                self.steer_agl += CAR_STEERING_SPEED
 
         self.steer_agl = max(-CAR_MAX_STEERING, min(CAR_MAX_STEERING, self.steer_agl))
 
