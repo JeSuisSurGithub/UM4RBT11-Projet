@@ -45,10 +45,10 @@
    ```git clone https://github.com/JeSuisSurGithub/UM4RBT11-Projet```
 
 ## 3. Mettre en place l'environnement
-### Créer l'environnement
+### a. Créer l'environnement
    ```python3 -m venv venv```
 
-### Activer l'environnement
+### b. Activer l'environnement
 
    ```source venv/bin/activate``` (Linux)
    OU <br>
@@ -56,10 +56,10 @@
    OU <br>
    ```.venv\Scripts\Activate.ps1``` (Windows PowerShell)
 
-### Installer les dépendances
+### c. Installer les dépendances
    ```pip install -r requirements.txt```
 
-## 4. Lancer
+## 4. Lancer (refaire 3a à chaque fois que vous fermez le terminal)
    ```cd src/marioo_kart```
    <br>
    ```python3 main.py```

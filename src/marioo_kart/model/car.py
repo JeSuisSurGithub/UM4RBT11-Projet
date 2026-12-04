@@ -215,7 +215,7 @@ class Car:
         if tiletype != EnumTileType.VIDE:
             if tileattr != None and tileattr.kind == EnumTileAttr.PASSAGE :
                 self.last_non_void_tile_pos = tile_cr
-        
+
         self.tiletype = tiletype
         self.tileattr = tileattr
 
