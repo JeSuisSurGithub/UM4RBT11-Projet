@@ -8,6 +8,7 @@ GRID_COLS = 16
 GRID_ROWS = 12
 
 CAR_ACCEL = 0.1
+
 CAR_BOOST_SPEED = 2
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
@@ -142,9 +143,9 @@ TILETYPES = {
         TileType(
             color = (80, 80, 90),
             border_color = (60, 60, 70),
-            grip = 0.1,
+            grip = 0.095,
             drift_grip = 0.05,
-            traction = 2.0,
+            traction = 2,
         ),
     EnumTileType.GLACE:
         TileType(
@@ -152,7 +153,7 @@ TILETYPES = {
             border_color = (60, 60, 70),
             grip = 0.012,
             drift_grip = 0.001,
-            traction = 0.3,
+            traction = 0.5,
         ),
     EnumTileType.HERBE:
         TileType(
@@ -160,7 +161,7 @@ TILETYPES = {
             border_color = (79, 214, 79),
             grip = 0.009,
             drift_grip = 0.05,
-            traction = 0.5,
+            traction = 0.8,
         ),
     EnumTileType.TERRE:
         TileType(
@@ -193,23 +194,23 @@ TERRAIN_CHARS = {
 CIRCUITS = [
     ("Aspirateur", [
         "TTTTTTTTTTTTTTTT",
-        "TLRRCRRRRRRRRRCT",
+        "TLRRRRRRRRRRRRRT",
+        "TRRRRCRRBBRRRCRT",
+        "TRB1H2RRRRRRRRRT",
+        "TRRHHHHHHHHHHRRT",
+        "TRBHHVVVVVVHHBRT",
+        "TRBHHVVVVVVHHBRT",
+        "TRBHHHHHHHHHHBRT",
         "TRRRRRRRRRRRRRRT",
-        "TR>1H2HHHHHHH>RT",
-        "TR>H>>>>>>>>H>RT",
-        "TR>H>VVVVVV>H>RT",
-        "TR>H>VVVVVV>H>RT",
-        "TR>H>>>>>>>>H>RT",
-        "TR>HHHHHHHHHH>RT",
+        "TRCRRRBBBBRRRCRT",
         "TRRRRRRRRRRRRRRT",
-        "TCRRRRRRRRRRRRCT",
         "TTTTTTTTTTTTTTTT",
     ]),
     ("GlaglaWorld", [
         "VRRRR12RRRRRRRRV",
         "VHHHHHHHHHHHHHHV",
-        "VRIIIII>>IIIIIRV",
-        "VRICIII>>IIICIRV",
+        "VRIIIIIBBIIIIIRV",
+        "VRICIIIBBIIICIRV",
         "VRIIIITTTTIIIIRV",
         "VRIIIITTTTIIIIRV",
         "VRIIIITTTTIIIIRV",
@@ -233,4 +234,35 @@ CIRCUITS = [
         ">>>>>>>>>>>>>>>>",
         ">>>>>>>>>>>>>>>>",
     ]),
+
+    ("case", [
+        "TTRRRHVVVVHRRRTT",
+        "TCRRRHHVVHHRRRCT",
+        "RRHRBRHHHHRBRHRR",
+        "RRHHRRRRRRRRHHRR",
+        "RRHHRRRRCRRRHHRR",
+        "BRHHHHVVVVHHHHRB",
+        "BBHHHHVVVVHHHHBB",
+        "BRHHRRRRCRRRHHRB",
+        "RRHHRRRRRRRRHHRR",
+        "RRHRRRHHHHRBRHRR",
+        "RRLRRHHVVHHRRRCT",
+        "12LRRHVVVVHRRRTT",
+    ]),
+
+    ("frozen", [
+        "IIIIIIIIIIIIIIII",
+        "IRRRRRRIRRRRRRRI",
+        "IRCRRBRRRBRRRCRI",
+        "IRRIRRRIIIIIIRRI",
+        "IRRIIRRRIIIIIRRI",
+        "IRRIIIRRRIIIIRBI",  
+        "IRRIIIIRCIIIIBBI",
+        "IRRIIIIRRRIIIRBI",
+        "IRRIIIIIRRRIIRRI",
+        "ILLIIIIIIRRRIRRI",
+        "IRRRRRRRRRRRRRRI",
+        "I12IIIIIIIIIIIII"
+    ])
+
 ]

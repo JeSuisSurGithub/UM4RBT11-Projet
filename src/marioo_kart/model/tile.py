@@ -53,7 +53,9 @@ TILEATTRS = {
     "2": lambda: TileAttr(kind=EnumTileAttr.DEPART2, label="2"),
     "L": lambda: TileAttr(kind=EnumTileAttr.ARRIVEE, label="L"),
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
-    ">": lambda: TileAttr(kind=EnumTileAttr.BOOST, label=">"),
+    "B": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="B"),
+    #"^": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="^"),
+    #"<": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="<"),
 }
 
 class BaseTile:
