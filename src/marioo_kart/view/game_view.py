@@ -2,10 +2,12 @@ from tkinter import font
 
 import pygame
 from constants import (
-    FPS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, CIRCUITS, PLAYER_COLORS, LAPS,
+    TITLE_STR,
+    FPS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, PLAYER_COLORS, LAPS,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER, FONT_NAME,
     GameState
 )
+from model.circuit import CIRCUITS
 from model.game_model import GameModel
 
 
@@ -40,7 +42,7 @@ class GameView:
             Modèle contenant l'état actuel du jeu
         """
         self.screen.fill(COLOR_BG)
-        #pygame.display.set_caption(f"Jeu de course 2D - {model.state.capitalize()}")
+        pygame.display.set_caption(f"{TITLE_STR} - {model.state.capitalize()}")
         if model.state == GameState.MENU:
             self._draw_menu(model)
 
@@ -92,8 +94,7 @@ class GameView:
             Modèle du jeu
         """
 
-        title_surf = self.font.render(
-            "Jeu de course 2D", True, COLOR_ACCENT)
+        title_surf = self.font.render(TITLE_STR, True, COLOR_ACCENT)
         self.screen.blit(title_surf, title_surf.get_rect(center=(WINDOW_CX, 160)))
 
         options = [("JOUER (Enter)", GameState.CIRCUIT),
@@ -108,9 +109,8 @@ class GameView:
         model: GameModel
         model du jeu
         """
-        cx = WINDOW_WIDTH // 2
         title_surf = self.font.render("Choose a circuit", True, COLOR_ACCENT)
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx,100)))
+        self.screen.blit(title_surf, title_surf.get_rect(center=(WINDOW_CX,100)))
 
         options = [(CIRCUITS[i][0], GameState.RACING) for i in range(len(CIRCUITS))]
         self._draw_drop_list(model, options, model.selected_circuit)
@@ -142,8 +142,6 @@ class GameView:
             text = self.font.render(label, True, PLAYER_COLORS[i])
             self.screen.blit(text, (10, 10 + i * 30))
 
-        
-
     def _draw_pause(self, model: GameModel):
         """Dessine l'écran de pause superposé à la scène de course actuelle
 
@@ -152,7 +150,7 @@ class GameView:
         model: GameModel
             Modèle du jeu contenant le circuit et la voiture
         """
-        cx = WINDOW_WIDTH // 2
+
         for row_idx, row in enumerate(model.circuit.grid):
             for col_idx, tile in enumerate(row):
                 sprite = tile.get_sprite(TILE_SIZE)
@@ -161,6 +159,9 @@ class GameView:
 
         if model.circuit is None:
             return
+
+        title_surf = self.font.render("PAUSE", True, COLOR_ACCENT)
+        self.screen.blit(title_surf, title_surf.get_rect(center=(WINDOW_CX, 240)))
 
         for car in model.cars:
             surf, rect = car.get_rotated_sprite()
@@ -177,5 +178,3 @@ class GameView:
                                         True, COLOR_ACCENT)
             self.screen.blit(banner, banner.get_rect(
                 center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
-
-    

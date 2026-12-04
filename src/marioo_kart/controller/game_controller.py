@@ -128,7 +128,7 @@ class GameController:
         ----------
         key: int
             Constante de la touche Pygame enfoncée.
-        
+
         Retourne:
         ---------
         None

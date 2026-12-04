@@ -1,5 +1,5 @@
 import pygame
-from constants import FONT_NAME, TILE_SIZE, TILETYPES, EnumTileType, EnumTileAttr
+from constants import FONT_NAME, TILE_SIZE, EnumTileType, EnumTileAttr
 
 class TileAttr:
     """Élément logique optionnel porté par une tuile (arrivée, checkpoint, bonus, vide).
@@ -55,6 +55,92 @@ TILEATTRS = {
     "C": lambda: TileAttr(kind=EnumTileAttr.PASSAGE, label="C"),
     "B": lambda: TileAttr(kind=EnumTileAttr.BOOST, label="B"),
 }
+
+class TileType:
+    """Regroupe les propriétés physiques et visuelles associées à un type de terrain.
+
+    Attributs
+    ---------
+    color: tuple[int, int, int]
+        Couleur RGB de remplissage de la tuile.
+    border_color: tuple[int, int, int]
+        Couleur RGB de la bordure de la tuile.
+    grip: float
+        Adhérence latérale maximale de la voiture sur ce terrain.
+    drift_grip: float
+        Friction appliquée pendant un dérapage sur ce terrain.
+    traction: float
+        Coefficient multiplicateur d'accélération et de freinage sur ce terrain.
+    """
+    def __init__(self, color, border_color, grip, drift_grip, traction):
+        """Initialise les paramètres physiques et d'affichage d'un type de terrain.
+
+        Paramètres
+        ----------
+        color: tuple[int, int, int]
+            Couleur RGB de remplissage de la tuile.
+        border_color: tuple[int, int, int]
+            Couleur RGB de la bordure de la tuile.
+        grip: float
+            Adhérence latérale maximale sur ce terrain.
+        drift_grip: float
+            Friction de glisse pendant un dérapage.
+        traction: float
+            Coefficient de traction pour l'accélération et le freinage.
+
+        Retourne
+        --------
+        None
+        """
+        self.color = color
+        self.border_color = border_color
+        self.grip = grip
+        self.drift_grip = drift_grip
+        self.traction = traction
+
+TILETYPES = {
+    EnumTileType.ROUTE:
+        TileType(
+            color = (80, 80, 90),
+            border_color = (60, 60, 70),
+            grip = 0.1,
+            drift_grip = 0.05,
+            traction = 2,
+        ),
+    EnumTileType.GLACE:
+        TileType(
+            color = (78, 222, 212),
+            border_color = (60, 60, 70),
+            grip = 0.001,
+            drift_grip = 0.001,
+            traction = 0.5,
+        ),
+    EnumTileType.HERBE:
+        TileType(
+            color = (34, 139, 34),
+            border_color = (79, 214, 79),
+            grip = 0.01,
+            drift_grip = 0.02,
+            traction = 1,
+        ),
+    EnumTileType.TERRE:
+        TileType(
+            color = (84, 24, 15),
+            border_color = (96, 36, 25),
+            grip = 0.005,
+            drift_grip = 0.01,
+            traction = 1,
+        ),
+    EnumTileType.VIDE:
+        TileType(
+            color = (0, 0, 0),
+            border_color = (250, 250, 250),
+            grip = 1,
+            drift_grip = 1,
+            traction = 1,
+        )
+}
+
 
 class BaseTile:
     """Représente une tuile individuelle sur le circuit.

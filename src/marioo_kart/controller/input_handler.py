@@ -1,21 +1,21 @@
 import pygame
 
-#Dictioonnaire de mappage des touches pour le joueur 1
+#Dictionnaire de mappage des touches pour le joueur 1
 PLAYER1_MAPPING = {
     pygame.K_z:      "accelerate",
     pygame.K_s:      "brake",
     pygame.K_q:      "left",
     pygame.K_d:      "right",
-    pygame.K_SPACE:  "use_item",
+    # pygame.K_SPACE:  "use_item",
 }
 
-#Dictioonnaire de mappage des touches pour le joueur 2
+#Dictionnaire de mappage des touches pour le joueur 2
 PLAYER2_MAPPING = {
     pygame.K_UP:     "accelerate",
     pygame.K_DOWN:   "brake",
     pygame.K_LEFT:   "left",
     pygame.K_RIGHT:  "right",
-    pygame.K_RETURN: "use_item",
+    # pygame.K_RETURN: "use_item",
 }
 
 class InputHandler:

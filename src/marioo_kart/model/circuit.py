@@ -1,5 +1,74 @@
 from model.tile import BaseTile
-from constants import TILE_SIZE
+from constants import (TILE_SIZE, EnumTileType)
+
+TERRAIN_CHARS = {
+    "R": EnumTileType.ROUTE,
+    "I": EnumTileType.GLACE,
+    "H": EnumTileType.HERBE,
+    "T": EnumTileType.TERRE,
+    "V": EnumTileType.VIDE,
+}
+
+CIRCUITS = [
+    ("Aspirateur", [
+        "TTTTTTTTTTTTTTTT",
+        "TLRRRCRRBBRRRCCT",
+        "TRRRRCRRBBRRRCCT",
+        "TRR1H2RRRRRRRRRT",
+        "TRRTTTTTTTTTTRRT",
+        "TBBTTTVVVVTTTBBT",
+        "TBBTTTVVVVTTTBBT",
+        "TBBTTTTTTTTTTBBT",
+        "TRRRRRRRRRRRRRRT",
+        "TCCRRRBBBBRRRCCT",
+        "TCCRRRBBBBRRRCCT",
+        "TTTTTTTTTTTTTTTT",
+    ]),
+    ("GlaglaWorld", [
+        "VRRRR12RRRRRRRRV",
+        "VHHHHHHHHHHHHHHV",
+        "VRIIIIIBBIIICIRV",
+        "VRCCIIIBBIIICIRV",
+        "VRIIIIHHHHIIIIRV",
+        "VRIIIIHHHHIIIIRV",
+        "VRIIIIHHHHIIIIRV",
+        "VRICIIILLIIICCRV",
+        "VRICIIILLIIIIIRV",
+        "VHHHHHHHHHHHHHHV",
+        "VRRRRRRRRRRRRRRV",
+        "VRRRRRRRRRRRRRRV"]),
+
+    ("Case", [
+        "TTRRRHVVVVHRRRTT",
+        "TCRRRHHVVHHRRRCT",
+        "RRHRBRHHHHRBRHRR",
+        "RRHHRRRRCRRRHHRR",
+        "RRHHRRRRCRRRHHRR",
+        "BRHHHHVVVVHHHHRB",
+        "BBHHHHVVVVHHHHBB",
+        "BRHHRRRRCRRRHHRB",
+        "RRHHRRRRCRRRHHRR",
+        "RRHRRRHHHHRBRHRR",
+        "RRLRRHHVVHHRRRCT",
+        "12LRRHVVVVHRRRTT",
+    ]),
+
+    ("Frozen", [
+        "IIIIIIIIIIIIIIII",
+        "IRCRRRRIRRRRRRRI",
+        "IRCRRBRRRBRRRCCI",
+        "IRRIRRRIIIIIIRRI",
+        "IRRIIRRRIIIIIRRI",
+        "IRRIIIRRRIIIIRBI",
+        "IRRIIIICCIIIIBBI",
+        "IRRIIIIRRRIIIRBI",
+        "IRRIIIIIRRRIIRRI",
+        "ILLIIIIIIRRRIRRI",
+        "IRRRRRRRRRRRRRRI",
+        "I12IIIIIIIIIIIII"
+    ])
+
+]
 
 class Circuit:
     """Représente le circuit du jeu sous forme d'une grille de tuiles.

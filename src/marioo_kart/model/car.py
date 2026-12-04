@@ -19,8 +19,8 @@ from constants import (
 
     EnumTileAttr,
     EnumTileType,
-    TILETYPES,
 )
+from model.tile import TILETYPES
 
 class Car:
     """Représente une voiture dans le jeu, gérant sa position, son vecteur vitesse, son orientation et son dérapage.
@@ -41,7 +41,7 @@ class Car:
         Type de terrain actif sous la voiture, utilisé pour lire ses paramètres dans TILETYPES.
     tileattr: EnumTileAttr
         Type d'attribut spécial actif sur la tuile
-    last_non_void_tile_pos: Tuple[int, int]
+    last_chkpt: Tuple[int, int]
         Coordonnées de la dernière tuile non vide
     is_drifting: bool
         Indique si la voiture est actuellement en dérapage.
@@ -70,7 +70,7 @@ class Car:
 
         self.tiletype: EnumTileType = EnumTileType.ROUTE
         self.tileattr: EnumTileAttr = None
-        self.last_non_void_tile_pos = (start_col, start_row)
+        self.last_chkpt = (start_col, start_row)
         self.is_drifting: bool = False
         self.color = color
         self.sprite = self.build_sprite()
@@ -117,7 +117,7 @@ class Car:
         Paramètres
         ----------
         direction: int
-            Direction du braquage (+1 pour gauche, -1 pour droite, 0 pour recentrer).
+            Direction du braquage (+1 pour gauche, -1 pour droite, 0 pour neutre).
 
         Retourne
         --------
@@ -215,7 +215,7 @@ class Car:
         """
         if tiletype != EnumTileType.VIDE:
             if tileattr != None and tileattr.kind == EnumTileAttr.PASSAGE :
-                self.last_non_void_tile_pos = tile_cr
+                self.last_chkpt = tile_cr
 
         self.tiletype = tiletype
         self.tileattr = tileattr
@@ -246,8 +246,8 @@ class Car:
         max_y = GRID_ROWS * TILE_SIZE - margin
 
         if self.tiletype == EnumTileType.VIDE or (not (margin <= self.x <= max_x and margin <= self.y <= max_y)):
-            self.x = self.last_non_void_tile_pos[0] * TILE_SIZE + TILE_SIZE // 2
-            self.y = self.last_non_void_tile_pos[1] * TILE_SIZE + TILE_SIZE // 2
+            self.x = self.last_chkpt[0] * TILE_SIZE + TILE_SIZE // 2
+            self.y = self.last_chkpt[1] * TILE_SIZE + TILE_SIZE // 2
             self.speed = pygame.Vector2(0.0)
 
     def build_sprite(self) -> pygame.Surface:

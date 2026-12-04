@@ -1,11 +1,10 @@
 import pygame
 from constants import (GameState,
-    GRID_ROWS, GRID_COLS, TILE_SIZE, LAPS,
-    CIRCUITS, TERRAIN_CHARS, PLAYER_COLORS,
+    GRID_ROWS, GRID_COLS, TILE_SIZE, LAPS, PLAYER_COLORS,
     EnumTileType, EnumTileAttr)
 from model.car import Car
-from model.circuit import Circuit
-from model.tile import BaseTile, TILEATTRS
+from model.circuit import (Circuit, CIRCUITS, TERRAIN_CHARS)
+from model.tile import (BaseTile, TILEATTRS)
 
 
 class GameModel:
@@ -47,12 +46,11 @@ class GameModel:
     def load_circuit(self) -> None:
         """Charge le circuit choisi, place les voitures et réinitialise l'état de la course.
 
-           Retourne: 
+           Retourne:
            ---------
                None
            """
 
-        
         name, layout = CIRCUITS[self.selected_circuit]
         grid, starts = self.build_grid(layout, name)
         self.circuit = Circuit(grid=grid)
@@ -140,7 +138,7 @@ class GameModel:
 
     def update(self) -> None:
         """Met à jour le terrain actif, la physique des voitures et le comptage des LAPS.
-           
+
            Retourne:
            ---------
            None
