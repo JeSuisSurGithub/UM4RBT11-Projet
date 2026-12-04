@@ -3,7 +3,7 @@ from tkinter import font
 import pygame
 from constants import (
     TITLE_STR,
-    FPS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, PLAYER_COLORS, LAPS,
+    FPS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE, WINDOW_CX, PLAYER_COLORS,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER, FONT_NAME,
     GameState
 )
@@ -138,7 +138,7 @@ class GameView:
             self.screen.blit(surf, rect)
 
         for i in range(len(model.cars)):
-            label = f"J{i + 1} : {len(model.passed[i])}/{len(model.pointpassage)} CKS {model.laps[i]}/{LAPS} LAPS"
+            label = f"J{i + 1} : {len(model.passed[i])}/{len(model.pointpassage)} CKS {model.laps[i]}/{model.ckt_laps} LAPS"
             text = self.font.render(label, True, PLAYER_COLORS[i])
             self.screen.blit(text, (10, 10 + i * 30))
 

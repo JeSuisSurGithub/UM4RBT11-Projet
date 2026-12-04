@@ -1,6 +1,6 @@
 import pygame
 from constants import (GameState,
-    GRID_ROWS, GRID_COLS, TILE_SIZE, LAPS, PLAYER_COLORS,
+    GRID_ROWS, GRID_COLS, TILE_SIZE, PLAYER_COLORS,
     EnumTileType, EnumTileAttr)
 from model.car import Car
 from model.circuit import (Circuit, CIRCUITS, TERRAIN_CHARS)
@@ -42,6 +42,7 @@ class GameModel:
         self.passed: list[set] = []
         self.LAPS: list[int] = []
         self.on_finish: list[bool] = []
+        self.ckt_laps = None
 
     def load_circuit(self) -> None:
         """Charge le circuit choisi, place les voitures et réinitialise l'état de la course.
@@ -51,7 +52,8 @@ class GameModel:
                None
            """
 
-        name, layout = CIRCUITS[self.selected_circuit]
+        name, layout, laps = CIRCUITS[self.selected_circuit]
+        self.ckt_laps = laps
         grid, starts = self.build_grid(layout, name)
         self.circuit = Circuit(grid=grid)
         self.spawn_cars(starts)
@@ -211,7 +213,7 @@ class GameModel:
             ):
                 self.laps[i] += 1
                 self.passed[i].clear()
-                if self.laps[i] >= LAPS and self.winner is None:
+                if self.laps[i] >= self.ckt_laps and self.winner is None:
                     self.winner = i
                     self.state = GameState.END
 

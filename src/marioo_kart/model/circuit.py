@@ -22,8 +22,7 @@ CIRCUITS = [
         "TRRRRRRRRRRRRRRT",
         "TCCRRRBBBBRRRCCT",
         "TCCRRRBBBBRRRCCT",
-        "TTTTTTTTTTTTTTTT",
-    ]),
+        "TTTTTTTTTTTTTTTT",], 2),
     ("GlaglaWorld", [
         "VRRRR12RRRRRRRRV",
         "VHHHHHHHHHHHHHHV",
@@ -36,7 +35,7 @@ CIRCUITS = [
         "VRICIIILLIIIIIRV",
         "VHHHHHHHHHHHHHHV",
         "VRRRRRRRRRRRRRRV",
-        "VRRRRRRRRRRRRRRV"]),
+        "VRRRRRRRRRRRRRRV"], 2),
 
     ("Case", [
         "TTRRRHVVVVHRRRTT",
@@ -50,8 +49,7 @@ CIRCUITS = [
         "RRHHRRRRCRRRHHRR",
         "RRHRRRHHHHRBRHRR",
         "RRLRRHHVVHHRRRCT",
-        "12LRRHVVVVHRRRTT",
-    ]),
+        "12LRRHVVVVHRRRTT",], 2),
 
     ("Frozen", [
         "IIIIIIIIIIIIIIII",
@@ -65,8 +63,7 @@ CIRCUITS = [
         "IRRIIIIIRRRIIRRI",
         "ILLIIIIIIRRRIRRI",
         "IRRRRRRRRRRRRRRI",
-        "I12IIIIIIIIIIIII"
-    ])
+        "I12IIIIIIIIIIIII",], 3)
 
 ]
 

@@ -1,6 +1,6 @@
 # Free Kart 2D
 
-## Tâches :
+## Réalisation des tâches :
 
 - [X] Pouvoir accélérer / freiner. (elane, JSSG, Riadh)
 - [X] Pouvoir tourner. (elane, JSSG, Riadh)
@@ -20,11 +20,11 @@
 - [X] Afficher les voitures. (elane)
 - [X] Afficher les objets et les effets des objets. (Effet boost clinotage, JSSG)
 - [X] Menu de navigation. (JSSG)
-- [ ] Critère: Qualité de l’interface graphique
-- [ ] Critère: Dynamique des voitures (accélérer, freiner, tourner, mécanismes de dérapage)
-- [ ] Critère: Blocs (bloc de départ, points de passage, boosts, ligne d’arrivée)
-- [ ] Critère: Terrains (route, herbe, terre, glace, vide)
-- [ ] Critère: Impression générale (le jeu est-il agréable et facile à prendre en main)
+- [X] Critère: Qualité de l’interface graphique (elane, JSSG)
+- [X] Critère: Dynamique des voitures (accélérer, freiner, tourner, mécanismes de dérapage) (elane, Riadh, JSSG)
+- [X] Critère: Blocs (bloc de départ, points de passage, boosts, ligne d’arrivée) (elane, Riadh, JSSG)
+- [X] Critère: Terrains (route, herbe, terre, glace, vide) (elane, Riadh, JSSG)
+- [X] Critère: Impression générale (le jeu est-il agréable et facile à prendre en main) (Riadh)
 
 ## Utilisation des outils IA :
 - Pour écrire du code

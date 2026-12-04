@@ -33,8 +33,6 @@ COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
 FONT_NAME = "Arial"
 
-LAPS = 2
-
 class GameState:
     """Définit les différents états possibles du jeu
 
